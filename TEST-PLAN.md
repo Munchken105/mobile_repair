@@ -1,6 +1,12 @@
 # Launch test plan — before backend implementation
 
-Draft for review, not executed. For each ID, **keep, merge, defer or drop** based on the failure it prevents. Approve the launch set before writing backend code. See [project phases](./PLAN.md) and [service controls](./SERVICE.md).
+Payment scenarios approved for planning; remaining launch cases are still under review. No backend tests have been executed. Approve the complete launch set before writing backend code. See [project phases](./PLAN.md) and [service controls](./SERVICE.md).
+
+## Payment review
+
+**Selected: Option A — full payment before dispatch.** Authorization alone, a deposit or a checkout redirect cannot release the van. This is a product decision, not legal clearance. Complete the [New York review](./PLAN.md#new-york-launch-checks) before implementing collection.
+
+Keep P1–P5 and add P9–P10. Preserve the review IDs but do not create duplicate tests: P6 (late payment) belongs to S2, P7 (technician refund attempt) to A1 and P8 (provider outage) to P3. Approval of these payment scenarios does not settle unrelated scheduling or access rules.
 
 ## Review in Figma and the mock UI
 
@@ -23,11 +29,13 @@ Use synthetic data. A row with several equivalent inputs uses one shared test wi
 | S1 | Two technicians compete for the same van. Try overlapping holds, then visits too close for travel and finally a feasible gap. | At most one conflicting hold succeeds, including concurrent requests. The feasible visit succeeds. | Double-booking the only van even when different staff are available. |
 | S2 | The hold expires, another job takes the slot and the first payment arrives late. | Preserve the new booking, flag late funds once for refund or agreed rebooking, no old dispatch. | Losing money or promising one visit to two people. |
 | A1 | Another customer or unassigned technician opens or edits a job; an assigned technician attempts a price change or refund. | No unauthorized data or changes. Assigned staff can still record permitted progress. | Exposure of home addresses and unauthorized financial actions. |
-| P1 | Alter the checkout total or submit a superseded quote. | Only the current accepted server amount and currency can be charged. Reject stale approval. | Underpayment or charging a price the customer never accepted. |
-| P2 | Try dispatch after a redirect alone, invalid signature, decline or payment for a different job. Then send matching verified proof. | Reject each invalid attempt; advance only on matching provider evidence under the approved payment rule. | Treating an unrelated or failed payment as valid. |
-| P3 | Double-click pay, close the tab and retry the provider notification. Repeat with a lost event recovered by reconciliation. | One charge, booking and receipt. No second payment prompt while checking. | Duplicate charges or a stranded paying customer on a weak connection. |
-| P4 | Cancel, dispute or begin refunding a paid job. Replay an older success event before dispatch. | Newer block remains; departure denied. | Sending the van based on stale payment information. |
-| P5 | Retry a pending refund, then receive success or failure. | No duplicate payout; pending plus refunded funds never exceed capture. Show actual outcome and flag failure. | Refunding twice or claiming money was returned when it wasn't. |
+| P1 | Alter the total or currency, or submit an expired or superseded quote. | Reject mismatches and stale approvals before checkout. Use only the current accepted server price and currency. | Underpayment or charging a price the customer never accepted. |
+| P2 | Attempt dispatch with a redirect, invalid signature, decline, authorization only, partial capture or unrelated payment. Then provide matching verified capture. | No manual override. Only independently verified full capture matching customer, job, quote, amount and currency satisfies the payment check. Other dispatch checks still apply. | False proof of payment or sending the van for a deposit. |
+| P3 | Double-click Pay, close the tab and replay notifications. Simulate an outage after capture but before acknowledgment, then recover the lost result. | While uncertain, show “Checking payment — don’t pay again” and block dispatch. Reconcile the original attempt after recovery. With a valid hold, produce one charge, booking and receipt; otherwise follow S2. | Duplicate charges or a stranded customer when the provider is unreachable. |
+| P4 | Cancel, dispute or start refunding a paid job. Replay an older success before departure. | Notify the owner, preserve the newer block and deny departure when eligibility is rechecked immediately before dispatch. | Stale payment information releasing the van. |
+| P5 | Try without owner reauthentication, then submit an authorized refund twice. Exercise both success and failure outcomes. | Require owner reauthentication and a reason. Record actor, time and outcome. Refund only to the original method; pending plus completed refunds cannot exceed capture. No duplicate payout; flag failure. | Unauthorized or duplicate refunds and false promises of repayment. |
+| P9 | Open a dispute on a completed repair. Include another customer’s records and a variant with missing handoff evidence. | Alert the owner to the deadline. Retrieve only the disputed job’s accepted quote, terms, receipt, work and part record, customer response, technician witness record and relevant messages. Flag gaps. | Missing the response deadline, overstating proof or exposing another customer’s data. |
+| P10 | Run daily reconciliation twice with matched records, a provider-only capture, an internal-only refund and a mismatched amount or currency. | Match both directions by transaction and job. Surface each unexplained difference once for owner review, leave matches alone and issue no charges or refunds. | Silent financial discrepancies that a retry of one checkout in P3 cannot detect. |
 | R1 | Technician discovers additional work on site. Customer declines or accepts the revision. | No extra work or charge without explicit approval. On acceptance settle only the approved difference. | Treating the original agreement as unlimited consent. |
 | H1 | Customer inspects the returned phone and tests the repair in front of the technician. | Normal completion requires customer confirmation and technician witness. Save checks, time and a customer copy. | A technician signing off their own work without the customer's check. |
 | H2 | Customer finds a dead touch zone, declines or cannot test. | Return phone, record reason and block normal completion. A witnessed retest can resolve it without erasing the first result. | Recording a false pass or pressuring a customer to sign. |
@@ -58,7 +66,7 @@ Home technology stays covered by UI1 as an inactive preview. Add installation-sp
 
 ## Review before coding
 
-- Confirm collection timing for B1, P2–P4 and R1. For prepayment, authorization alone cannot release the van; require full capture. If authorization-first is selected instead, test expiry before departure and capture after work. A hold is never labeled paid. Test only the approved flow.
+- Apply verified full capture to B1 and P2–P4. For R1, require separate approval and settlement of any increase before additional work. Do not build a parallel authorization-first path.
 - Use confirmed service boundaries, tax fixtures, travel buffers and hold duration for B3–S2. Use a controlled clock. H3 has no duration until the owner decides.
 - Write the approved executable tests against agreed contracts first, verify meaningful failures and commit separately. Then implement, rerun, review and commit. A broken environment is not a meaningful failure.
 - Use rule tests for calculations, API tests for permissions, database transactions for concurrency and a provider sandbox for payment integration. Reuse B1 → P2 → H1 as one cross-role walkthrough. Skip per-model duplicates, cosmetic snapshots, framework internals and arbitrary coverage quotas.

@@ -4,7 +4,7 @@
 
 ## Payment before dispatch
 
-This is the preferred **prepayment proposal**, not a final collection rule. Resolve the [New York launch checks](./PLAN.md#new-york-launch-checks) before implementing payment timing. A temporary authorization is not a completed payment.
+**Selected policy: full payment before dispatch (Option A).** Require verified capture of the full accepted total, not a deposit or authorization. Resolve the [New York launch checks](./PLAN.md#new-york-launch-checks) before implementing collection. See the [payment test review](./TEST-PLAN.md#payment-review).
 
 Recommend Stripe-hosted Checkout with immediate card payments where supported. Customers enter card details with Stripe, not on our server or a technician's device. This reduces exposure, not all PCI responsibilities. No provider, signature or encryption makes payments immune to disputes.
 
@@ -15,6 +15,8 @@ Recommend Stripe-hosted Checkout with immediate card payments where supported. C
 5. **Check again before departure:** require confirmed capacity, current approved total paid in full, assigned technician, and no cancellation, pending refund, dispute or fraud hold. Enforce this on the API, not just the button. Block dispatch if payment cannot be verified. Use fraud screening and risk-based 3D Secure. Never allow manual “mark paid” overrides.
 6. **Changes:** stop for new work. Keep the original transaction. Collect only an explicitly accepted increase through a new hosted checkout before extra work, or refund a decrease. Never charge a saved card without authorization. If the phone is unusable, allow another authenticated device or pause; don't ask for card details or a passcode.
 7. **Refunds and disputes:** require owner reauthentication, reason and audit entry. Lock refund allocation, cap against captured funds less prior and pending refunds, and issue idempotently to the original payment method. Track pending, succeeded and failed separately. Check open disputes before refunding to avoid double reimbursement. Reconcile daily; alert on mismatches, failed events and dispute deadlines. Keep the accepted quote, policy version, customer correspondence, part and handoff record for evidence subject to retention rules.
+8. **Post-service disputes (P9):** alert the owner with the response deadline. Collect only the disputed job’s approved quote and terms, payment receipt, service and part record, customer test response, technician witness record and relevant correspondence. Flag missing evidence; never fabricate a pass or assume a dispute will be won.
+9. **Daily reconciliation (P10):** compare provider captures and refunds against internal records in both directions by transaction ID, job, currency, amount and status. Flag unexplained differences for owner review. Rerunning a day must not duplicate alerts or move money.
 
 ## Security baseline
 
