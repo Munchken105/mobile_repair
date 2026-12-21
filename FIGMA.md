@@ -4,15 +4,15 @@
 
 ## Resume here
 
-**Latest feedback: make the layout colourful and festive, not just the icons.** This supersedes the earlier minimalist direction. The new styling is noted for the next design pass, not yet applied in Figma.
+**In review: 1A.2 — Festival home screens** (Figma version 2435488516909175093). The festive styling is applied to both 02-01 frames only. It supersedes the earlier minimalist direction.
 
 1. Open the existing 02-01 [mobile](https://www.figma.com/design/YgcldRBsBcr6pXf1ZKPQrL?node-id=2-8) and [desktop](https://www.figma.com/design/YgcldRBsBcr6pXf1ZKPQrL?node-id=2-7) frames. GitHub holds these notes and links; the editable designs live in Figma.
-2. Keep the four-column app grid, all 11 service icons, locked previews and phone repair dock. Try a vibrant background and playful accents around the heading, leaving clear space around the labels and estimate button.
+2. Review the indigo background, rainbow ribbons, confetti and yellow headline. The four-column grid keeps all 11 icons, with a mint highlight for phone repair and a white estimate dock.
 3. Review both sizes together before extending the style to coverage, damage photos and estimates. Phone repair must still be the only available service. Stay in Figma until design approval; no app code has been started.
 
 **Current checkpoint:** 1A — [wireframe review](https://www.figma.com/design/YgcldRBsBcr6pXf1ZKPQrL?node-id=2-6). The live 02-01 frames now use an app grid. The earlier card layout is preserved in Figma version **1A.1 — Directory to estimate** (2435467909651654138). Editable static frames, not yet a clickable prototype. MendMile, locations, prices and photos are placeholders.
 
-**Next review:** 02-01 to 02-04, mobile and desktop. Can a customer find the only bookable service, describe an unlisted phone, add or skip a damage photo and understand whether the price is an estimate?
+**Next review:** Does the new 02-01 layout make phone repair easy to find at both sizes? After feedback, carry the chosen style into 02-02 through 02-04 and review the estimate flow.
 
 ## Section index
 
@@ -62,7 +62,7 @@ At each review, record the named Figma version, frame IDs, decision, next change
 | Review | Decision | Still open |
 | --- | --- | --- |
 | Design brief | Palette C, directory A, ten-page structure, placeholders and priority for damage photos | Final branding, theme support, imagery, live upload limits and retention, faulty-part duration |
-| 02-01 / In review | Updated both existing frames in place. Verified mobile and desktop in the browser. [Tabler Icons](https://github.com/tabler/tabler-icons) supply the service symbols; lock badges use Simple Design System. | Review whether each service is recognizable and the phone repair action is clear. New named version pending Figma MCP availability. |
+| 02-01 / 1A.2 / In review | Updated both frames in place. Checked rendered layouts and moved the desktop ribbon clear of the Concrete label. [Tabler Icons](https://github.com/tabler/tabler-icons) supply the service symbols; lock badges use Simple Design System. | Review the festive direction and visibility of the phone repair action. |
 
 ## Service icon license
 
