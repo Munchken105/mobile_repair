@@ -7,7 +7,7 @@ Status: planning. No implementation yet. Review each phase together before start
 - The van travels to the customer. Start with phone repairs and a responsive website. Keep a future mobile app in mind.
 - Launch in New York City with **one van**, focusing on Queens and Long Island, NY. These are priority areas, not a promise of coverage for every address. Display appointment times in New York local time.
 - Accept requests for **all phone brands and models**. If a model isn't listed, allow free text and manual review. Accepting a request does not guarantee a part is available.
-- Design direction: **colourful and festive**. Keep the iPhone-style service grid and give each service its own colourful icon. Extend the colour beyond the icons into the layout. Retain charcoal text and emerald primary actions as starting points, not a limit on the palette. See the [design handoff](./FIGMA.md#resume-here).
+- Design direction: **modern and colourful**. Keep the iPhone-style icons on indigo with soft blue, violet and teal gradients. Use clean type and a mint action. No rainbow ribbons, confetti or sparkles. See the [design handoff](./FIGMA.md#resume-here).
 - Use placeholders for the business name, branding assets, sample pricing, service boundaries and demo job details. Keep unresolved policies visibly marked as drafts, not customer promises.
 - The homepage is a service picker inspired by the owner's sketch. Mobile phone repair is the only launch service. The other categories are future options, not launch commitments.
 - Check eligibility using a travel radius. Show an estimate before the customer submits a request.
@@ -94,7 +94,7 @@ Labels are accepted for prototyping and can change later. The blank space is roo
 | Checkpoint | Deliverable | Review question |
 | --- | --- | --- |
 | 1A: Flows and rough layouts | Customer phone screens, owner desktop queue and calendar, technician phone view | Can everyone tell what to do next and whether a time is confirmed? |
-| 1B: Colourful and festive | Try a vibrant backdrop and playful accents around the app grid. Keep prices, visit times and actions easy to read. Use text as well as colour for status. | Does the layout feel festive while making the active service obvious and keeping details readable outdoors? |
+| 1B: Modern and colourful | Use an indigo backdrop and bright accents without clutter. Keep prices, visit times and actions easy to read. Use text as well as colour for status. | Is the active service obvious and are details readable outdoors? |
 | 1C: Clickable prototype | Connect the three roles using one sample job; include mobile and desktop layouts, form validation, empty, loading, and error states | Can a request become a paid, completed visit without someone explaining the screens? |
 
 **Screen inventory**
