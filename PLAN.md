@@ -5,13 +5,23 @@ Status: planning. No implementation yet. Review each phase together before start
 ## Decisions so far
 
 - The van travels to the customer. Start with phone repairs and a responsive website. Keep a future mobile app in mind.
+- Launch in New York City with **one van**, focusing on Queens and Long Island, NY. These are priority areas, not a promise of coverage for every address. Display appointment times in New York local time.
+- Accept requests for **all phone brands and models**. If a model isn't listed, allow free text and manual review. Accepting a request does not guarantee a part is available.
+- Design direction: **premium minimalist**. Business name is still open.
+- The homepage is a service picker inspired by the owner's sketch. Mobile phone repair is the only launch service. The other categories are future options, not launch commitments.
 - Check eligibility using a travel radius. Show an estimate before the customer submits a request.
-- Customers request preferred times, not instant bookings. They use an account to review the final quote, pay in full before dispatch, and track their jobs.
+- Customers request preferred times, not instant bookings. They use an account to review the final quote and track their jobs. Full payment before dispatch is the preferred flow, subject to the New York review below.
 - The dashboard serves an owner and technicians. Plan for assignment and separate permissions.
 - At handback, the customer must visually inspect the phone and personally test the repair in front of the technician. Technician-only checks cannot substitute for this.
-- Business intent: no additional voluntary post-service warranty except for a clearly defective replacement part. Preserve mandatory rights. Exact terms and remedies need local review before publication.
+- Business intent: no additional voluntary post-service warranty except for a clearly defective replacement part. **Coverage duration: OPEN — owner will decide later.** No default duration, claim cutoff or automatic rejection. Preserve mandatory rights. Exact terms and remedies need local review before publication.
 
-See [payment controls and handoff checklist](./SERVICE.md) for the proposed safeguards, exception paths and acceptance tests.
+See [payment controls and handoff checklist](./SERVICE.md) and the [test-first plan](./TEST-PLAN.md).
+
+### New York launch checks
+
+- NYC [DCWP licensing guidance](https://www.nyc.gov/site/dca/businesses/license-checklist-electronics.page) covers service dealers. Confirm how to license and document a mobile van, including any separate requirements for the Long Island locations served outside NYC.
+- [NYC rule 2-251](https://codelibrary.amlegal.com/codes/newyorkcity/latest/NYCrules/0-0-0-17075) addresses charges for unperformed repairs, written estimates, authorization and non-waiver at return. Show written terms and obtain approval before work. Confirm with DCWP or local counsel how advance collection applies to van repairs before fixing the payment tests or enabling charges. If needed, consider authorization before dispatch and capture after work, with an expiry/failure path. This alternative is not yet selected. Check which [premises](https://codelibrary.amlegal.com/codes/newyorkcity/latest/NYCrules/0-0-0-156416) or [home](https://codelibrary.amlegal.com/codes/newyorkcity/latest/NYCrules/0-0-0-156417) disclosures apply to the van.
+- Keep the acknowledged handoff separate from any waiver. Check New York warranty requirements before publishing coverage terms.
 
 ## Proposed booking flow
 
@@ -27,10 +37,31 @@ Keep requests, appointments, and money distinct. For example, a cancelled visit 
 
 ## Phase 1 — Figma design and review
 
+### Homepage — “What do you need help with?”
+
+Use the sketch's three-column card arrangement as the desktop reference. The first card leads directly to the mobile repair flow. The grid below is the expansion concept, not a list of services currently offered.
+
+| Left | Center | Right |
+| --- | --- | --- |
+| **Phone repair — We come to you** | Plumbing | Electrical |
+| Garage door repair | Home improvement / handyman | Roofing |
+| Computer & IT | Moving services | Concrete services (?) |
+| Excavation (?) | Exterminator / pest control | Unassigned |
+
+Confirm the two tentative labels from the sketch. The blank space is room to grow, not an empty card to render.
+
+**Proposed Figma comparison:**
+
+- **Launch:** Feature “Phone repair — We come to you” with a single “Get an estimate” action and a Queens / Long Island coverage check. Preview Plumbing and Electrical below or alongside it as “Not yet available.” Keep the rest off the live homepage until there is demand. This gives the one active service priority without implying the other trades can be booked.
+- **Expanded concept:** Show the full grid above. Use simple line icons, short service names, ample whitespace and consistent card proportions. On narrow screens, keep phone repair first and full-width, then use two columns or one if labels wrap poorly. Use visible availability text, not color alone. Inactive cards have no booking action.
+- **Interaction:** Phone repair → check service address → identify phone and issue → estimate or manual review → request a visit. A direct phone-repair link skips the picker. No extra category step for returning phone customers.
+- **Scope:** Keep category labels and availability separate from phone-specific questions. No plumbing or electrical forms, trade pricing, contractor onboarding, multi-trade dispatch or payments in the first release. When another service launches, define its questions, permissions, qualifications and tests then.
+- **Brand:** Use a service-neutral parent name and “Phone repair at your door” as the phone category's description, not a permanent promise for every category. The name remains undecided.
+
 | Checkpoint | Deliverable | Review question |
 | --- | --- | --- |
 | 1A: Flows and rough layouts | Customer phone screens, owner desktop queue and calendar, technician phone view | Can everyone tell what to do next and whether a time is confirmed? |
-| 1B: Visual direction | Compare styles on the same estimate and job-detail screens; choose type, color, spacing, controls, and status labels | Is the price clear, and can a technician use the controls outdoors? |
+| 1B: Premium minimalist | Use generous spacing, strong typography, restrained color and one clear primary action. Show the total, visit window and next step prominently; use text as well as color for status. | Is the price clear, and can a technician use the controls outdoors? |
 | 1C: Clickable prototype | Connect the three roles using one sample job; include mobile and desktop layouts, form validation, empty, loading, and error states | Can a request become a paid, completed visit without someone explaining the screens? |
 
 **Screen inventory**
@@ -55,14 +86,20 @@ Proposed stack: React, TypeScript, Vite, Tailwind CSS. Use typed mock data behin
 
 **Gate:** Compare against Figma at phone and desktop widths. Walk through the prototype scenarios in the browser. Check keyboard use, focus, labels, contrast, touch targets, and error recovery. Run type checks, lint, tests and production build. Review diffs and demo before backend work.
 
-## Phase 3 — Backend, integration, and launch
+## Phase 3A — Test cases before backend implementation
+
+Review [TEST-PLAN.md](./TEST-PLAN.md) together before any backend implementation, including schema migrations, routes or payment integration. Keep, merge, defer or drop each case based on its reason. Resolve any outstanding rule before testing that behavior. Use approved scenarios in the earlier Figma walkthroughs and UI mocks where relevant.
+
+**Gate:** Agree on the complete launch test set first. Write the executable acceptance tests against the agreed contracts before production backend code. Commit tests separately; confirm they fail for the missing behavior rather than a broken setup. Then implement the smallest change that passes each group, rerun relevant regressions and review. For later features, repeat the same test-first cycle.
+
+## Phase 3B — Backend, integration, and launch
 
 Proposed: a TypeScript API and PostgreSQL. Use a documented API that a future mobile client can also use. Share types and validation where useful; don't assume web screens transfer directly to native mobile.
 
 1. Define API contracts, database migrations and test fixtures for accounts, roles, addresses, devices, repairs, jobs, quote versions, appointments, assignments, payments, refunds, and status history. Enforce ownership and staff permissions on the server.
 2. Implement coverage checks and server-calculated estimates. Save the price breakdown the customer saw. Build request review, scheduling, expiring holds and conflict checks in database transactions.
 3. Integrate hosted checkout (Stripe proposed). Charge the accepted quote version only. Verify payment notifications, handle retries without duplicate charges or bookings, and reconcile refunds. Never store card details.
-4. Connect dispatch, status history, notifications, witnessed handoff, claims and completion. Run the [service acceptance tests](./SERVICE.md#acceptance-tests) plus access tests across accounts and unassigned technicians.
+4. Connect dispatch, status history, notifications, witnessed handoff, claims and completion. Run the approved [acceptance tests](./TEST-PLAN.md).
 5. Compare AWS cost and operating effort before provisioning. Candidate setup: private S3 origin with CloudFront for the web UI, a managed API service, and private RDS PostgreSQL. Separate staging and production. Set up HTTPS, secrets, redacted logs, alarms, spending alerts, backups and restore tests.
 
 **Gate:** Demonstrate a complete staging booking with test payments, including failure and refund paths. Review security, recovery, operating costs and launch policies together before enabling live charges or deployment to production.
@@ -80,9 +117,9 @@ These are proposals for discussion, not approved settings. Numerical examples ar
 
 | Decision | Recommendation and case | Tradeoff or missing input |
 | --- | --- | --- |
-| Service origin | Use a fixed dispatch base for eligibility. A customer's coverage shouldn't change when a van moves. Use the previous stop for actual scheduling. | A fixed base misses some convenient stops. Allow owner review at the edge. Need city, country and starting point; don't publish a home address. |
+| Service origin | Use a fixed dispatch base for eligibility. A customer's coverage shouldn't change when a van moves. Use the previous stop for actual scheduling. | Need a starting point and intended Long Island boundaries. Don't publish a home address. |
 | Radius and route | Pilot a 10-mile (16 km) driving limit and flag trips over 30 minutes each way for review. Bridges and traffic can make a straight-line circle misleading. | Test real addresses at peak hours before choosing the limit. A 45-minute job plus two 30-minute drives uses 105 minutes before setup; check earnings against that whole time. |
-| Supported phones | Start with model variants for which you have tools, reliable parts and a repeatable test. Pick the first models from local inquiries and supplier availability. Include “Not listed” for manual review. | A long list attracts more leads but ties up stock and risks wrong-part visits. Need actual models and supplier list. |
+| Instant estimates | Accept all phones. Show automatic estimates only for model and repair combinations with current prices. | Confirm the first price list and suppliers. Keep manual requests possible without inventing a price. |
 | Repair menu | Start with screens and batteries on supported devices. Route charging issues to diagnosis before promising a port replacement. | Narrower menu, but fewer uncertain jobs in a van. Confirm skills, safe working conditions and available tools before listing a repair. |
 | Estimate source | Maintain a dated price table by model, repair and part grade. Use landed part cost, labor, overhead and margin. Flag stale or missing entries for review rather than guessing. | Manual updates are simpler to audit than supplier automation but need an owner. Use clearly marked examples in design only. |
 | Travel and fees | Include ordinary travel in the displayed in-area price. Show any exceptional travel, diagnostics and applicable tax separately before acceptance. No surprise call-out fees. | A flat price is easy to compare but can erase profit on long trips. Revisit zones after measuring actual travel. Decide whether to charge for diagnosis. |
@@ -96,7 +133,7 @@ These are proposals for discussion, not approved settings. Numerical examples ar
 | Recovery | Offer verified email access from a laptop or borrowed device, short-lived single-use recovery links and session revocation. Never depend solely on SMS to the broken phone. | Email can also be inaccessible. Define a support verification path; a job number alone is not proof of identity. |
 | Notifications | Use account history and email for quotes, receipts and decisions. Offer opted-in SMS for arrival changes with an alternate contact option. | SMS is timely but costs money and may be unreadable. Keep sensitive details behind sign-in and respect opt-outs. |
 | Permissions | Owner sets prices, approves quotes, assigns visits and issues refunds. Technicians see only assigned work, propose changes and record checks. | Owner can become a bottleneck. Add a separate dispatcher role later if needed, without payment privileges. |
-| Staffing and vans | Model technicians and vans separately. Start with one calendar per actual van and reserve both resources for each visit, including travel. | Two technicians sharing one van cannot take it to two addresses. Need fleet size, shifts and whether anyone works in pairs. |
+| Staffing | Use one shared van calendar. Reserve the van and assigned technician for each visit, including travel. | Changing technicians cannot create a second van. Technician count and shifts remain open. |
 | Offer and hold | Pilot a 60-minute hold from offer issuance; reserve stock and capacity when offering, revalidate at checkout. Show local expiry and a request-new-time action. Expire open checkout when the hold ends. | Long holds block other jobs; short ones penalize customers with broken phones. Don't reset the deadline on refresh. Reconcile any payment racing expiry. See [Checkout expiration](https://docs.stripe.com/payments/checkout/managing-limited-inventory). |
 | Rescheduling | Allow free changes before dispatch, keeping the old slot until the replacement is secured atomically. Carry over payment if unchanged; disclose and settle any difference. | More scheduling logic, but customers don't lose their booking or pay twice. After dispatch, route changes to the owner. |
 | Cancellation and no-show | Propose full refund before dispatch. After departure, log arrival and contact attempts for owner review. Start without an automatic penalty. | Absorbs wasted travel. Only introduce a clearly disclosed, locally permitted fee if actual losses justify it. |
@@ -109,9 +146,9 @@ These are proposals for discussion, not approved settings. Numerical examples ar
 | --- | --- | --- |
 | Payment provider | Prefer [Stripe-hosted Checkout](https://docs.stripe.com/checkout/fulfillment) for online prepayment and server verification. Evaluate a point-of-sale-first alternative if in-person collection becomes central. | A hosted page gives less styling control. Verify local availability, fees, payout timing, dispute support and PCI requirements. Follow the [payment controls](./SERVICE.md#payment-before-dispatch). |
 | Maps | Pilot [Google Routes](https://developers.google.com/maps/documentation/routes/compute_route_directions) for road distance and duration. Compare against Mapbox on the same local addresses, routes and expected volume. | Routes cost more effort than a simple circle. Check usage terms and costs. If routing fails, offer manual review, not an automatic rejection or charge. |
-| Tax | Keep parts, labor, travel and discounts separate; verify local taxability, registrations and sourcing before configuring rates. Calculate on the server and preserve the breakdown used for the paid quote. | One flat rate is easy but may be wrong. Compare a validated local setup with a tax service as coverage expands. Need jurisdiction and currency. |
+| Tax | [NY Tax Law §1105(c)(3)](https://www.nysenate.gov/legislation/laws/TAX/1105) generally taxes tangible property repairs. Validate charge categories, registration and sourcing. Use [NY's address lookup](https://www.tax.ny.gov/bus/st/rates.htm) to check examples and save the tax breakdown with each quote. | Do not assume a Queens rate applies to every Long Island visit. |
 | Address retention | Limit technician access to the assigned visit, then remove it. Propose deleting transient directions and access instructions at closure. Keep exact addresses only for documented operational, claim, accounting or legal needs; separate saved addresses by opt-in. | Less convenience for repeats, lower privacy exposure. Define deletion periods for records, logs and backups, with dispute/legal holds, before launch. |
-| Hosting region | Use one AWS region near customers that meets data requirements, with tested backups and recovery. | Less overhead than multiple regions but a regional outage remains a risk. Need launch location and acceptable downtime. |
+| Hosting region | Compare US East regions for New York customers, with tested backups and recovery. | Less overhead with one region but a regional outage remains a risk. Need acceptable downtime. |
 | Monthly budget | Compare small production and staging configurations in the [AWS calculator](https://calculator.aws/). Include database, backups, networking, logs, maps and messages; track processing fees per job separately. Set [budget alerts](https://docs.aws.amazon.com/cost-management/latest/userguide/budgets-managing-costs.html) at 50%, 80% and 100% of the agreed ceiling. | Alerts do not guarantee a spending cap. Need monthly ceiling, likely requests and paid jobs per month before sizing; don't trade away backups or payment security. |
 
 ### Name shortlist

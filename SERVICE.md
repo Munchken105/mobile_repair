@@ -4,6 +4,8 @@
 
 ## Payment before dispatch
 
+This is the preferred **prepayment proposal**, not a final collection rule. Resolve the [New York launch checks](./PLAN.md#new-york-launch-checks) before implementing payment timing. A temporary authorization is not a completed payment.
+
 Recommend Stripe-hosted Checkout with immediate card payments where supported. Customers enter card details with Stripe, not on our server or a technician's device. This reduces exposure, not all PCI responsibilities. No provider, signature or encryption makes payments immune to disputes.
 
 1. **Before payment:** show the actual business name, phone and repair, part type, itemized total including travel and applicable tax, currency, time window, expiry, cancellation/refund terms, witnessed test and part policy. Explain any difference from the estimate. Record the authenticated customer's explicit acceptance of this quote and these policy versions, with timestamp. Email a copy.
@@ -48,15 +50,7 @@ Before taking payment, settle claim duration, start date, evidence, who pays for
 
 ## Acceptance tests
 
-| Scenario | Required result |
-| --- | --- |
-| Altered price, another user's job, forged success page, invalid webhook | No confirmation or dispatch; log the exception without sensitive data. |
-| Double click, timeout, repeat event, simultaneous workers | One checkout for the active attempt, one booking, no duplicate receipt or refund. |
-| Browser closed after paying; notification delayed or lost | Reconcile with Stripe; no second payment prompt. |
-| Two jobs compete for one van; payment races expiry or cancellation | At most one valid booking; account for every captured payment. |
-| Payment in review, refund pending, dispute before departure | Dispatch blocked; alert owner. |
-| Customer reports a dead touch zone, declines or cannot test | No normal completion. Record issue, escalate or retest, retain history. |
-| Part fails later despite successful check | Claim can be filed and traced to the original repair. |
+Use the [single test plan](./TEST-PLAN.md) for scenarios, expected results and why each matters. Review before backend code. The owner has left the faulty-part coverage duration open.
 
 ## Technical references
 
