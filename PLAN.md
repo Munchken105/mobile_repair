@@ -125,8 +125,8 @@ Available = physical on-hand − active reservations − quarantined units. Keep
 **Screen inventory**
 
 - Customer: landing and coverage, device and issue, estimate, sign-in and recovery, address and timing, request summary, account and job history, offer and checkout with terms, confirmation, tracking, witnessed test and issue reporting, receipt, cancellation and part claims.
-- Owner: incoming requests, job detail and quote editor, schedule and assignment, payment and refund exceptions, unresolved handoffs and part claims. Prioritize jobs needing action over summary charts.
-- Technician: today's assigned stops, address and directions, repair details, status controls, intake condition, installed part, customer testing and exception notes. Proposed access: assigned visits only, no refunds or price edits.
+- Owner: incoming requests, job detail and quote editor, schedule and assignment, [van stock](#inventory-tracking), job reservations, low-stock alerts, movement history, payment and refund exceptions, unresolved handoffs and part claims. Prioritize jobs needing action over summary charts.
+- Technician: today's assigned stops, address and directions, repair details, status controls, intake condition, reserved part verification, installation or return, customer testing and exception notes. Proposed access: assigned visits only, no refunds or price edits.
 
 **Walkthrough:** A customer requests Tuesday afternoon. The owner can only offer Wednesday morning and needs a different part. The customer sees both changes before paying. Verify the technician sees the right address and the customer sees completion. Repeat with an out-of-area address, expired offer, failed payment, and unavailable part.
 

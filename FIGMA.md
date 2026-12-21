@@ -4,17 +4,17 @@
 
 ## Resume here
 
-**In review: 1A.5 — Interactive repair walkthrough** (Figma version 2435492623423400777). [Play mobile](https://www.figma.com/proto/YgcldRBsBcr6pXf1ZKPQrL/Mobile-Repair?page-id=0%3A1&node-id=2-8&scaling=contain&content-scaling=fixed&starting-point-node-id=2%3A8) · [Play desktop](https://www.figma.com/proto/YgcldRBsBcr6pXf1ZKPQrL/Mobile-Repair?page-id=0%3A1&node-id=2-7&scaling=contain&content-scaling=fixed&starting-point-node-id=2%3A7).
+**In review: 1A.6 — Desktop service explorer and Home tech** (Figma version 2435492807568912454). [Play desktop](https://www.figma.com/proto/YgcldRBsBcr6pXf1ZKPQrL/Mobile-Repair?page-id=0%3A1&node-id=29-127&scaling=contain&content-scaling=fixed&starting-point-node-id=29%3A127) · [Play mobile](https://www.figma.com/proto/YgcldRBsBcr6pXf1ZKPQrL/Mobile-Repair?page-id=0%3A1&node-id=2-8&scaling=contain&content-scaling=fixed&starting-point-node-id=2%3A8) · [Compare previous desktop](https://www.figma.com/proto/YgcldRBsBcr6pXf1ZKPQrL/Mobile-Repair?page-id=0%3A1&node-id=2-7&scaling=contain&content-scaling=fixed&starting-point-node-id=2%3A7).
 
 Try the phone icon or estimate dock → sample Queens coverage → phone and damage → estimate → sample request → back to services. Try removing the photo on a second run. This uses fixed examples, not real inputs, uploads, bookings or payments. The linked forms remain light wireframes. The [motion and alternate states](https://www.figma.com/design/YgcldRBsBcr6pXf1ZKPQrL?node-id=24-62) sit next to Section 02.
 
-1. Open the existing 02-01 [mobile](https://www.figma.com/design/YgcldRBsBcr6pXf1ZKPQrL?node-id=2-8) and [desktop](https://www.figma.com/design/YgcldRBsBcr6pXf1ZKPQrL?node-id=2-7) frames. GitHub holds these notes and links; the editable designs live in Figma.
-2. Review the indigo background with soft blue, violet and teal gradients. The four-column grid keeps all 11 icons, with a mint highlight for phone repair and a translucent dock with a mint estimate button.
-3. Review both sizes together before extending the style to coverage, damage photos and estimates. Phone repair must still be the only available service. Stay in Figma until design approval; no app code has been started.
+1. On [desktop](https://www.figma.com/design/YgcldRBsBcr6pXf1ZKPQrL?node-id=29-127), compare the direct estimate button with browsing services. Scroll past the skyline and van to the 12 icons, three-step visit guide and illustrative map. The map does not confirm address eligibility.
+2. Hover over or select [Home tech](https://www.figma.com/design/YgcldRBsBcr6pXf1ZKPQrL?node-id=32-3385). It previews camera installation, video doorbells, mesh Wi-Fi and smart-home setup without offering checkout. On [mobile](https://www.figma.com/design/YgcldRBsBcr6pXf1ZKPQrL?node-id=2-8), its locked camera icon fills the last slot in the four-column grid. The estimate dock stays in place.
+3. Select Phone repair and complete the sample. Check that returning to services brings you back to the same layout. GitHub holds these notes and links; the editable designs live in Figma. Stay in Figma until design approval.
 
 **Current checkpoint:** 1A — [wireframe review](https://www.figma.com/design/YgcldRBsBcr6pXf1ZKPQrL?node-id=2-6). The live 02-01 frames now use an app grid. The earlier card layout is preserved in Figma version **1A.1 — Directory to estimate** (2435467909651654138). The sample path is clickable; secondary menus, model selection and staff workflows are not yet connected. MendMile, locations, prices and photos are placeholders.
 
-**Next review:** Does the new 02-01 layout make phone repair easy to find at both sizes? After feedback, carry the chosen style into 02-02 through 02-04 and review the estimate flow.
+**Next review:** Is the desktop estimate easy to find before scrolling, and do the locked previews read as future services? After feedback, carry the chosen style into 02-02 through 02-04, including the optional damage photo.
 
 ## Section index
 
@@ -28,10 +28,12 @@ The Starter file permits three pages. The ten work areas keep their original IDs
 | 03 — Design System | Indigo colour palette, service icons, typography, spacing, focus, form states, photo tiles and status labels | Planned |
 | 04 — Customer Website | Directory, coverage, phone and issue, photos, estimate, request and FAQs | Planned |
 | 05 — Customer Dashboard | Offer changes, simulated payment, technician ID, progress, handoff, history and claims | Planned |
-| 06 — Owner Dashboard | Request queue, private photo review, quote editor, shared van calendar, assignment and exceptions | Planned |
-| 07 — Technician Dashboard | Assigned stop, access notes, photos, parts, status, witnessed checks and escalation | Planned |
+| 06 — Owner Dashboard | Request queue, private photo review, quote editor, shared van calendar, assignment, stock counts, reservations, low-stock alerts and movement history | Planned |
+| 07 — Technician Dashboard | Assigned stop, access notes, photos, reserved parts, installation and returns, status, witnessed checks and escalation | Planned |
 | 08 — Interactive Prototype | Customer estimate demo linked from 02. Full cross-role visit, revisions and failed handoff remain planned. | Customer sample in review |
-| 09 — Future Services | Inactive trades from the sketch, reviews concept and expansion notes. No trade-specific booking flows. | Planned |
+| 09 — Future Services | [Home technology](./PLAN.md#home-technology--future-service) and other inactive categories. No trade-specific bookings. | Directory previews in 02; separate section planned |
+
+For 06 and 07, use the [inventory workflow](./PLAN.md#inventory-tracking) and [proposed cases I1–I4](./TEST-PLAN.md#van-inventory--proposed-launch-cases). Show what happens when the last compatible screen is reserved, released, installed or returned as faulty.
 
 ## 01 — Draft walkthrough
 
@@ -43,14 +45,14 @@ The customer requests Tuesday afternoon and adds an optional parking note. The o
 
 | Screen | Desktop | Mobile | Additional mobile states |
 | --- | --- | --- | --- |
-| Directory | [02-01](https://www.figma.com/design/YgcldRBsBcr6pXf1ZKPQrL?node-id=2-7) | [02-01](https://www.figma.com/design/YgcldRBsBcr6pXf1ZKPQrL?node-id=2-8) | — |
-| Coverage | [02-02](https://www.figma.com/design/YgcldRBsBcr6pXf1ZKPQrL?node-id=2-9) | [02-02](https://www.figma.com/design/YgcldRBsBcr6pXf1ZKPQrL?node-id=2-10) | [Outside area](https://www.figma.com/design/YgcldRBsBcr6pXf1ZKPQrL?node-id=6-99), [route unavailable](https://www.figma.com/design/YgcldRBsBcr6pXf1ZKPQrL?node-id=6-113) |
-| Phone and damage | [02-03](https://www.figma.com/design/YgcldRBsBcr6pXf1ZKPQrL?node-id=2-11) | [02-03](https://www.figma.com/design/YgcldRBsBcr6pXf1ZKPQrL?node-id=2-12) | [Unlisted model](https://www.figma.com/design/YgcldRBsBcr6pXf1ZKPQrL?node-id=6-127), [photo retry or skip](https://www.figma.com/design/YgcldRBsBcr6pXf1ZKPQrL?node-id=6-141) |
-| Estimate | [02-04](https://www.figma.com/design/YgcldRBsBcr6pXf1ZKPQrL?node-id=2-13) | [02-04](https://www.figma.com/design/YgcldRBsBcr6pXf1ZKPQrL?node-id=2-14) | [Manual quote](https://www.figma.com/design/YgcldRBsBcr6pXf1ZKPQrL?node-id=6-155) |
+| Directory | [02-01 explorer](https://www.figma.com/design/YgcldRBsBcr6pXf1ZKPQrL?node-id=29-127) · [Earlier grid](https://www.figma.com/design/YgcldRBsBcr6pXf1ZKPQrL?node-id=2-7) | [02-01](https://www.figma.com/design/YgcldRBsBcr6pXf1ZKPQrL?node-id=2-8) | — |
+| Coverage | [02-02](https://www.figma.com/design/YgcldRBsBcr6pXf1ZKPQrL?node-id=32-3667) | [02-02](https://www.figma.com/design/YgcldRBsBcr6pXf1ZKPQrL?node-id=2-10) | [Outside area](https://www.figma.com/design/YgcldRBsBcr6pXf1ZKPQrL?node-id=6-99), [route unavailable](https://www.figma.com/design/YgcldRBsBcr6pXf1ZKPQrL?node-id=6-113) |
+| Phone and damage | [02-03](https://www.figma.com/design/YgcldRBsBcr6pXf1ZKPQrL?node-id=32-3753) | [02-03](https://www.figma.com/design/YgcldRBsBcr6pXf1ZKPQrL?node-id=2-12) | [Unlisted model](https://www.figma.com/design/YgcldRBsBcr6pXf1ZKPQrL?node-id=6-127), [photo retry or skip](https://www.figma.com/design/YgcldRBsBcr6pXf1ZKPQrL?node-id=6-141) |
+| Estimate | [02-04](https://www.figma.com/design/YgcldRBsBcr6pXf1ZKPQrL?node-id=32-3819) | [02-04](https://www.figma.com/design/YgcldRBsBcr6pXf1ZKPQrL?node-id=2-14) | [Manual quote](https://www.figma.com/design/YgcldRBsBcr6pXf1ZKPQrL?node-id=6-155) |
 
 | Frame ID | Screen | Include in review | Behavior reference |
 | --- | --- | --- | --- |
-| 02-01 | Service directory | Four-column app grid, distinct service icons, locked previews, phone repair estimate dock and demo notice | UI1, UI2 |
+| 02-01 | Service directory | Desktop preview panel, mobile app grid and dock, locked future services, phone repair estimate and demo notice | UI1, UI2 |
 | 02-02 | Coverage | Example address selection, inside, outside and uncertain results | B3 |
 | 02-03 | Phone and damage | Model search, manual entry, issue description, optional sample photo, preview, remove, retry and skip | B2, UI3 |
 | 02-04 | Estimate / review needed | Itemized example or manual review, attachment summary, edit and request actions | B1, B2 |
@@ -65,7 +67,8 @@ At each review, record the named Figma version, frame IDs, decision, next change
 | --- | --- | --- |
 | Design brief | Palette C, directory A, ten-page structure, placeholders and priority for damage photos | Final branding, theme support, imagery, live upload limits and retention, faulty-part duration |
 | 02-01 / 1A.2 / Superseded | Updated both frames in place. Checked rendered layouts and moved the desktop ribbon clear of the Concrete label. [Tabler Icons](https://github.com/tabler/tabler-icons) supply the service symbols; lock badges use Simple Design System. | Keep indigo, remove the decorative ribbons and confetti. |
-| 02-01 to 02-04 / 1A.5 / In review | Added an editable van, desktop hover, brief movement on selection and a reversible photo choice. Played both sizes through sample completion and tested the mobile no-photo branch. | Review the motion and illustrated dock before styling the forms. |
+| 02-01 to 02-04 / 1A.5 / Comparison | Version 2435492623423400777 added an editable van, desktop hover, brief movement on selection and a reversible photo choice. Played both sizes through sample completion and tested the mobile no-photo branch. | Previous desktop retained for comparison. |
+| 02-01 to 02-04 / 1A.6 / In review | [Desktop explorer](https://www.figma.com/design/YgcldRBsBcr6pXf1ZKPQrL?node-id=29-126) adds a van arrival, service previews and coverage illustration. Checked Home tech stays locked, the mobile icon fits and the desktop estimate returns to the new directory after the [sample request](https://www.figma.com/design/YgcldRBsBcr6pXf1ZKPQrL?node-id=32-3880) (UI1). | Review the desktop against the prior grid before styling the forms. |
 
 ## Service icon license
 
