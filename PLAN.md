@@ -7,7 +7,8 @@ Status: planning. No implementation yet. Review each phase together before start
 - The van travels to the customer. Start with phone repairs and a responsive website. Keep a future mobile app in mind.
 - Launch in New York City with **one van**, focusing on Queens and Long Island, NY. These are priority areas, not a promise of coverage for every address. Display appointment times in New York local time.
 - Accept requests for **all phone brands and models**. If a model isn't listed, allow free text and manual review. Accepting a request does not guarantee a part is available.
-- Design direction: **premium minimalist**. Business name is still open.
+- Design direction: **premium minimalist, palette C — off-white, charcoal and emerald green**. Use charcoal for readable text and emerald for the primary action and selected states. Exact shades need contrast checks. Theme support and imagery style remain open.
+- Use placeholders for the business name, branding assets, sample pricing, service boundaries and demo job details. Keep unresolved policies visibly marked as drafts, not customer promises.
 - The homepage is a service picker inspired by the owner's sketch. Mobile phone repair is the only launch service. The other categories are future options, not launch commitments.
 - Check eligibility using a travel radius. Show an estimate before the customer submits a request.
 - Customers request preferred times, not instant bookings. They use an account to review the final quote and track their jobs. Full payment before dispatch is the preferred flow, subject to the New York review below.
@@ -59,6 +60,8 @@ Keep requests, appointments, and money distinct. For example, a cancelled visit 
 
 ## Phase 1 — Figma design and review
 
+Use the [Figma work tracker](./FIGMA.md) as the index for pages 00–09, frame IDs, review decisions and the next task. Start with wireframes before styling.
+
 ### Homepage — “What do you need help with?”
 
 Use the sketch's three-column card arrangement as the desktop reference. The first card leads directly to the mobile repair flow. The grid below is the expansion concept, not a list of services currently offered.
@@ -72,13 +75,21 @@ Use the sketch's three-column card arrangement as the desktop reference. The fir
 
 Labels are accepted for prototyping and can change later. The blank space is room to grow, not an empty card to render.
 
-**Proposed Figma comparison:**
+**Selected layout: Option A — service directory**
 
-- **Launch:** Feature “Phone repair — We come to you” with a single “Get an estimate” action and a Queens / Long Island coverage check. Preview Plumbing and Electrical below or alongside it as “Not yet available.” Keep the rest off the live homepage until there is demand. This gives the one active service priority without implying the other trades can be booked.
-- **Expanded concept:** Show the full grid above. Use simple line icons, short service names, ample whitespace and consistent card proportions. On narrow screens, keep phone repair first and full-width, then use two columns or one if labels wrap poorly. Use visible availability text, not color alone. Inactive cards have no booking action.
-- **Interaction:** Phone repair → check service address → identify phone and issue → estimate or manual review → request a visit. A direct phone-repair link skips the picker. No extra category step for returning phone customers.
+- **Prototype:** Lead with the grid from the sketch, not a separate featured-service banner. Put “Phone repair — We come to you” first with an emerald “Get an estimate” action. Use consistent cards, ample whitespace and short names. All other trades say “Not yet available” and have no booking action. Keep phone repair first on smaller screens; test two columns and stack if labels wrap poorly. Pair color with status text.
+- **Interaction:** Phone repair → check coverage → identify phone and issue → optional damage photos → estimate or manual review → request a visit. A direct phone-repair link skips the picker. No extra category step for returning phone customers.
 - **Scope:** Keep category labels and availability separate from phone-specific questions. No plumbing or electrical forms, trade pricing, contractor onboarding, multi-trade dispatch or payments in the first release. When another service launches, define its questions, permissions, qualifications and tests then.
 - **Brand:** Use a service-neutral parent name and “Phone repair at your door” as the phone category's description, not a permanent promise for every category. The name remains undecided.
+
+### Feature priorities for the prototype
+
+**Damage photos are the first new flow to design.** Propose optional uploads: someone with a broken phone may have no second camera. Offer “Take a photo,” “Choose a photo” and “Continue without photos.” Explain that photos help assess damage but do not guarantee an exact diagnosis. Ask for the damaged area only, with the screen off and no personal information visible.
+
+- Show preview, remove, replace, progress, failure and retry. Preserve the device and issue if a photo fails. Let customers review attachments before submitting. Show relevant photos on the owner's quote screen and the assigned technician's job detail, not in a public gallery.
+- In Figma and the public demo use only preset sample photos and simulated upload states. No camera permission or real upload in the demo. For live service, agree on file limits, validation, metadata removal, private access and deletion before enabling storage. These customer-supplied photos are distinct from technician intake photos.
+- **Include in the walkthrough:** repair progress, technician identification before arrival, optional parking/access instructions and FAQs explaining estimates, payments and handoff. Keep building entry details off notifications and remove them after the visit.
+- **Explore in design:** customer reviews and English/Spanish support. Try longer translated labels early. Use clearly labeled sample reviews only, never fabricated endorsements. Decide launch scope, moderation and translation review before building these features.
 
 | Checkpoint | Deliverable | Review question |
 | --- | --- | --- |
@@ -101,7 +112,7 @@ Labels are accepted for prototyping and can change later. The blank space is roo
 Proposed stack: React, TypeScript, Vite, Tailwind CSS. Use typed mock data behind an API interface; no real payments or customer records. Keep business logic out of page components.
 
 1. Set up the project, routing, design tokens, shared controls, and test harness.
-2. Build coverage, device selection, estimate, account, and request flow.
+2. Build coverage, device selection, simulated damage photos, estimate, account, and request flow.
 3. Build offer review, simulated checkout, tracking, and history.
 4. Build owner queue, quoting, scheduling, and assignment.
 5. Build technician views and connect the mock job across roles. Demonstrate both successful handoff and a failed test routed to the owner.
