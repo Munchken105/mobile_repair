@@ -98,7 +98,7 @@ The twelfth slot now previews home technology. Keep it separate from computer su
 | Stage | Dashboard behavior | Why |
 | --- | --- | --- |
 | Receive | Owner records SKU, part type, compatible model variants, grade, supplier, cost, quantity, bin and lot/serial if available. | Similar screens can look identical and still be incompatible. |
-| Quote | Show on-hand, reserved, quarantined and available counts. Hold compatible units with the offer in the same transaction as the slot. Block a firm offer on shortage and flag “Waiting for parts.” | Two customers cannot both get the last screen. |
+| Quote | Show on-hand, reserved, quarantined and available counts. Hold compatible units with a firm visit offer in the same transaction as the slot. If none are available, offer [special-order review](#special-order-review) instead of rejecting the request. | Two customers cannot both get the last screen. |
 | Confirm or release | Carry the same hold into confirmation. Release unused parts once on expiry, decline or cancellation. Preserve reservations on a time change; recheck changed parts before switching. | Payment retries and reschedules must not double-count stock. |
 | Use or return | Assigned technician verifies SKU and records installation against the job. Reduce on-hand and reserved together. Release unused units or quarantine damaged ones. A failed handoff does not automatically put an installed part back. | Counts reflect physical use, not whether the job was marked complete. |
 | Reconcile | Owner reviews low-stock alerts, counts, corrections with reasons, supplier returns and defective-part claims linked to the original job. Quarantine returns until inspected. | Supports reordering and tracing defects without reselling faulty parts. |
@@ -106,6 +106,17 @@ The twelfth slot now previews home technology. Keep it separate from computer su
 Available = physical on-hand − active reservations − quarantined units. Keep these buckets disjoint; no negative balances. Record a dated movement history with actor, SKU, quantity, reason and job when applicable. Correct mistakes with reversing entries rather than erasing history. Keep costs and adjustments owner-only. Low-stock thresholds are per SKU, not an automatic purchase order.
 
 **Illustrative check:** Two screens in the van, one quarantined, one held → zero available. Cancelling the job frees one. Installing it instead leaves one quarantined and zero available. Decide initial stock, thresholds and whether an off-van storage location is needed before implementation. Barcode scanning and automated purchasing can wait.
+
+### Special-order review
+
+**Example:** A customer needs an iPhone 6 screen. The van has none available, even though the model may already have a catalog price.
+
+1. **Customer:** Show “This screen isn’t in stock. Request an estimate and we’ll check whether we can order it.” Keep the device, issue, location and any selected photo. A request is not a purchase or appointment.
+2. **Owner:** Review the request in “Parts to source.” Check the exact variant, supplier availability, cost and expected delivery. Decline with a customer-facing explanation, or accept and send an itemized estimate. Show the customer's part price, labor, any shipping or travel charges, estimated tax and total. Mark unknown delivery dates as unconfirmed. Keep supplier cost private.
+3. **Customer:** Review the estimate and accept or decline. Owner acceptance alone does not authorize a supplier order or charge. No van slot is held by the estimate.
+4. **Proposed fulfillment:** Track any authorized order against the request. Ordered stock is not available stock. After receiving and checking the correct part, allocate it to the intended job before offering a visit. Reuse the normal scheduling, quote acceptance and verified full-payment-before-dispatch checks. Never charge a prepaid amount twice.
+
+**Open:** Decide what triggers the supplier order, when to collect payment, and what happens if the customer cancels or the supplier cannot deliver. Do not enable purchasing or charging from this estimate until those terms are settled. Add the customer and owner states to the next prototype review.
 
 ### Feature priorities for the prototype
 
