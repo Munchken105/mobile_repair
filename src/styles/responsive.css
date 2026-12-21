@@ -1,0 +1,239 @@
+@media (max-width: 1100px) {
+  .ownerbody {
+    grid-template-columns: 1fr;
+  }
+  .browse {
+    grid-template-columns: 1fr 340px;
+    gap: 18px;
+  }
+  .apps {
+    gap: 3px;
+  }
+  .apps button {
+    font-size: 12px;
+  }
+  .hero p {
+    font-size: 17px;
+  }
+  .city {
+    width: 56%;
+  }
+  .hero-copy {
+    padding-bottom: 52px;
+  }
+  .hero .cta {
+    width: 210px;
+  }
+  nav {
+    gap: 16px;
+  }
+  nav button {
+    font-size: 14px;
+  }
+}
+@media (max-width: 900px) {
+  .desktop,
+  .hero,
+  .more,
+  .scene {
+    display: none;
+  }
+  .mobile {
+    display: block;
+  }
+  .workspace,
+  .owner,
+  .ownerbody,
+  .browse {
+    display: block;
+  }
+  .workspace aside,
+  .owner aside {
+    min-height: auto;
+  }
+  .landing {
+    background:
+      radial-gradient(ellipse at 0 26%, #1454c9, transparent 48%),
+      radial-gradient(ellipse at 105% 15%, #7130c7, transparent 48%),
+      radial-gradient(ellipse at 10% 85%, #20749b, transparent 45%), #171646;
+    color: white;
+  }
+  .landing header {
+    background: #15134499;
+  }
+  .wrap {
+    width: calc(100% - 44px);
+  }
+  .brand {
+    font-size: 22px;
+    gap: 8px;
+  }
+  nav {
+    height: 65px;
+  }
+  .demo {
+    font-size: 12px;
+  }
+  .directory {
+    max-width: 460px;
+    text-align: center;
+    padding: 28px 0 30px;
+    min-height: calc(100svh - 95px);
+  }
+  .directory .eyebrow {
+    font-size: 11px;
+    letter-spacing: 0.18em;
+    color: #d8dcff;
+  }
+  .home h2 {
+    font-size: clamp(27px, 8.8vw, 39px);
+    margin-top: 10px;
+  }
+  .directory > p {
+    font-size: 14px;
+    color: #eeeaff;
+    margin: 10px 0 27px;
+  }
+  .apps {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 12px 4px;
+    margin: 0 -6px;
+  }
+  .apps button {
+    font-size: clamp(11px, 3.2vw, 14px);
+    padding: 9px 0;
+    gap: 10px;
+    min-height: 110px;
+  }
+  .apps [aria-pressed="true"] {
+    color: #82ffd3;
+    background: transparent;
+  }
+  .apps [aria-pressed="true"] .tile {
+    outline: 2px solid #82ffd3;
+    outline-offset: 4px;
+  }
+  .tile {
+    width: clamp(47px, 14.4vw, 70px);
+  }
+  .preview {
+    margin: 27px -4px 0;
+    padding: 18px 14px 14px;
+    background: #ffffff1c;
+    backdrop-filter: blur(14px);
+    border: 1px solid #ffffff55;
+    text-align: left;
+    font-size: 15px;
+    gap: 18px;
+  }
+  .preview small {
+    color: white;
+    font-size: 13px;
+  }
+  .cta {
+    min-height: 52px;
+    font-size: 16px;
+  }
+  .formzone,
+  .ownerbody {
+    padding: 0;
+  }
+  .panel,
+  .owner .panel {
+    max-width: 620px;
+    margin: auto;
+    border: 0;
+    box-shadow: none;
+    border-radius: 0;
+    padding: 16px 22px 32px;
+    gap: 14px;
+    font-size: 15px;
+  }
+  .panel h1 {
+    font-size: 29px;
+  }
+  .workspace,
+  .owner {
+    background: white;
+    min-height: calc(100svh - 95px);
+  }
+  .workspace aside .mobile {
+    padding: 17px 22px;
+  }
+  .progress {
+    display: flex;
+    gap: 6px;
+    font-size: 12px;
+    justify-content: center;
+  }
+  .progress span {
+    border-bottom: 4px solid #6964aa;
+    padding: 7px 0 11px;
+    flex: auto;
+    text-align: center;
+  }
+  .progress .done {
+    border-color: #82ffd3;
+  }
+  small {
+    font-size: 13px;
+  }
+  .owner aside {
+    flex-flow: row wrap;
+    gap: 4px;
+    padding: 10px 16px;
+  }
+  .owner aside button {
+    font-size: 13px;
+    padding: 6px 9px;
+  }
+  .owner aside b {
+    width: 100%;
+  }
+  .owner .panel {
+    padding-top: 28px;
+  }
+  .stats button {
+    font-size: 12px;
+    padding: 10px;
+  }
+  .workspace .eyebrow {
+    font-size: 11px;
+  }
+  .item {
+    padding: 12px;
+  }
+  .panel .item strong {
+    font-size: 15px;
+  }
+}
+@media (max-width: 380px) {
+  .brand {
+    font-size: 18px;
+  }
+  .brand b {
+    width: 28px;
+    height: 28px;
+  }
+  nav {
+    gap: 10px;
+  }
+  nav button {
+    font-size: 12px;
+  }
+  .progress {
+    font-size: 10px;
+  }
+  .apps button {
+    min-height: 98px;
+  }
+  .panel .cta {
+    font-size: 14px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation: none !important;
+    transition: none !important;
+  }
+}

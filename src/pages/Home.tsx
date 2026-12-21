@@ -1,101 +1,7 @@
 import { useState } from "react";
-import {
-  IconDeviceMobileBolt,
-  IconDroplet,
-  IconBolt,
-  IconBuildingWarehouse,
-  IconHome,
-  IconHome2,
-  IconDeviceDesktop,
-  IconTruckDelivery,
-  IconWall,
-  IconShovel,
-  IconBug,
-  IconCamera,
-  IconLock,
-  IconMapPin,
-} from "@tabler/icons-react";
-import { Action } from "./ui";
-const services = [
-  [
-    "Phone repair",
-    IconDeviceMobileBolt,
-    "#16c78c",
-    "#00785e",
-    "Screen damage, battery trouble or something else? Start with a sample estimate.",
-  ],
-  [
-    "Plumbing",
-    IconDroplet,
-    "#54caff",
-    "#1264d9",
-    "Leaks, drains and fixture repairs.",
-  ],
-  [
-    "Electrical",
-    IconBolt,
-    "#ffcc38",
-    "#ef6200",
-    "Electrical troubleshooting and lighting.",
-  ],
-  [
-    "Garage doors",
-    IconBuildingWarehouse,
-    "#9f8afa",
-    "#4939aa",
-    "Garage door repairs and openers.",
-  ],
-  [
-    "Home improvement",
-    IconHome,
-    "#ff9474",
-    "#e94035",
-    "Small improvements and home repairs.",
-  ],
-  ["Roofing", IconHome2, "#f36e9d", "#aa184a", "Roof inspections and repairs."],
-  [
-    "Computer & IT",
-    IconDeviceDesktop,
-    "#6883a4",
-    "#26354f",
-    "Device setup and computer support.",
-  ],
-  [
-    "Moving",
-    IconTruckDelivery,
-    "#35dfdf",
-    "#007f85",
-    "Moving and local transport.",
-  ],
-  [
-    "Concrete",
-    IconWall,
-    "#b4a496",
-    "#64544e",
-    "Walkways, driveways and repairs.",
-  ],
-  [
-    "Excavation",
-    IconShovel,
-    "#ffb331",
-    "#c35602",
-    "Site preparation and grading.",
-  ],
-  [
-    "Pest control",
-    IconBug,
-    "#b4dc5c",
-    "#448116",
-    "Home pest inspections and treatment.",
-  ],
-  [
-    "Home tech",
-    IconCamera,
-    "#f27ee9",
-    "#9029b4",
-    "Camera installation, video doorbells, mesh Wi-Fi and smart-home setup.",
-  ],
-] as const;
+import { IconLock, IconMapPin } from "@tabler/icons-react";
+import { Action } from "../components";
+import { services } from "../data/services";
 export default function Home({ start }: { start: () => void }) {
   const [idx, select] = useState(0);
   const [name, Icon, top, bottom, desc] = services[idx]!;
@@ -130,7 +36,7 @@ export default function Home({ start }: { start: () => void }) {
           </div>
           <div className="city">
             <img src="/city.png" alt="" />
-            <img className="van" src="/van.png" alt="Mobile repair van" />
+            <img className="van" src="/van.svg" alt="Mobile repair van" />
           </div>
         </div>
       </section>
@@ -189,7 +95,7 @@ export default function Home({ start }: { start: () => void }) {
             </div>
             <div className="mobile">
               <div className="flex items-center gap-3">
-                {!idx && <img src="/van.png" width="100" alt="" />}
+                {!idx && <img src="/van.svg" width="100" alt="" />}
                 <div>
                   <strong>
                     {idx

@@ -1,0 +1,45 @@
+# MendMile — mobile repair prototype
+
+A React, TypeScript, Vite and Tailwind frontend for one repair van. MendMile is a placeholder. This is an in-memory demo: no real authentication, payment processing, dispatch, file uploads or customer data. Reloading or selecting **Reset demo** discards the sample visit.
+
+## Run locally
+
+Use Node.js 24 LTS with npm. From the project root:
+
+```sh
+npm ci
+npm run dev
+```
+
+Open the local URL printed by Vite. Use `npm run build` for type checking and production output, `npm run lint` for static checks, and `npm test` for the demo workflow tests.
+
+## Where changes belong
+
+| Location | Responsibility |
+| --- | --- |
+| [src/main.tsx](src/main.tsx) | Mount React and import global styles. |
+| [src/App.tsx](src/App.tsx) and [navigation](src/navigation.ts) | URL hash navigation, shared demo state, shell and role selection. |
+| [src/components](src/components) | Reusable building blocks: header, footer, progress, action, notice, item, photo and bill. No page imports. |
+| [src/pages](src/pages) | Homepage and route-level screens grouped by [customer](src/pages/customer), [owner](src/pages/owner) and [technician](src/pages/technician). Keep screen-specific layouts here. |
+| [src/data](src/data) | Service catalog, icons and preview copy. |
+| [src/mocks](src/mocks) | Typed local job transitions, eligibility, checks, and inventory calculations. Not a backend or security boundary. |
+| [src/styles](src/styles) | Theme and shared styles, homepage, workspaces, and responsive overrides. |
+| [public](public) | Local artwork exported from the approved Figma file. |
+| [tests](tests) | Frontend workflow checks. |
+
+When adding a screen, put it in the relevant role folder and connect it through that role’s entry component. Move repeatable UI into components. A role switch must not create a second copy of the job. Keep availability, dispatch and handoff decisions out of the page markup.
+
+## Try the walkthrough
+
+1. Select Phone repair. Use the Queens address and iPhone 14 screen example for a priced visit. Alternate devices demonstrate manual review. Try removing, replacing or skipping the sample photo.
+2. Continue through sample sign-in, choose Tuesday, optionally add the preset parking note and send the request.
+3. Switch to Owner, open #1042, review the changed price, assign Alex and hold the Wednesday offer. Inspect the inventory before and after accepting the offer.
+4. Review the terms as Customer. Try a decline and retry, then check that dispatch remains blocked until the **Demo: payment verified** action.
+5. Open the technician stop. Start the trip, arrive, complete intake and record installation. Fail a check and use Owner resolution to retest, or pass all three. Confirm as the customer, then witness as the technician.
+6. Open the service record or report a part concern. The footer lets you switch perspectives and reset. These shortcuts are for internal review, not production permissions.
+
+## Why the tests exist
+
+The [demo tests](tests/demo.test.ts) check five risks: dispatching on an unverified payment, releasing the same part twice after cancellation, consuming a second unit during retest, completing without both confirmations, and quoting unknown hardware or retaining a removed photo. These are frontend simulations, not evidence of live security.
+
+See the [Figma review guide](FIGMA.md), [project plan](PLAN.md), [payment and handoff proposals](SERVICE.md) and [test plan](TEST-PLAN.md). Review the coded UI and agree on justified backend tests before implementing any server features.

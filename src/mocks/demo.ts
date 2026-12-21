@@ -186,9 +186,3 @@ function update(j: Job, a: Action): Job {
   return next;
 }
 export const demo: DemoApi = { update };
-export type View = {
-  job: Job;
-  go: (path: string) => void;
-  page: string;
-  act: (action: Action, path?: string) => void;
-};

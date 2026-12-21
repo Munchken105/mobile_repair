@@ -1,7 +1,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { demo, initial, inventory, canDispatch } from "../src/demo.ts";
-import type { Job, Phase } from "../src/demo.ts";
+import { demo, initial, inventory, canDispatch } from "../src/mocks/demo.ts";
+import type { Job, Phase } from "../src/mocks/demo.ts";
 const move = (j: Job, phase: Phase) => demo.update(j, { type: "move", phase });
 const booked = demo.update(initial, { type: "preview", phase: "booked" });
 test("A checkout return cannot send the van or allocate a second screen", () => {

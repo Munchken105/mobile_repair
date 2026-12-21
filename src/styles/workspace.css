@@ -1,0 +1,90 @@
+.workspace,
+.owner {
+  display: grid;
+  grid-template-columns: min(39%, 564px) 1fr;
+  min-height: calc(100svh - 105px);
+}
+.workspace aside {
+  min-height: 845px;
+}
+.scene {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+}
+.rail {
+  padding: 64px 0 0 12%;
+}
+.rail h2 {
+  font-size: clamp(36px, 3.6vw, 51px);
+  font-weight: 750;
+  line-height: 1.12;
+  letter-spacing: -0.045em;
+  margin: 32px 0 48px;
+}
+.rail .step {
+  margin: 20px 0;
+}
+.rail .step small {
+  color: #d7d9ff;
+  font-weight: 400;
+}
+.rail .step:not(.done) b {
+  background: #171645;
+  border: 1px solid #d7d9ff;
+  color: white;
+}
+.formzone {
+  padding: 52px 5%;
+  display: flex;
+  justify-content: center;
+  align-items: start;
+}
+.owner {
+  grid-template-columns: 252px 1fr;
+}
+.owner aside {
+  padding: 38px 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 13px;
+  min-height: 690px;
+}
+.owner aside button {
+  text-align: left;
+  padding: 13px;
+  border-radius: 14px;
+}
+.owner aside button:hover,
+.owner aside button[aria-current] {
+  background: #171645;
+  color: #82ffd3;
+}
+.ownerbody {
+  display: grid;
+  grid-template-columns: minmax(0, 1.75fr) minmax(300px, 1fr);
+  align-items: start;
+  gap: 24px;
+  padding: 46px 4%;
+}
+.owner .panel {
+  padding: 30px;
+  max-width: none;
+}
+.stats {
+  display: grid;
+  gap: 8px;
+  grid-template-columns: repeat(3, 1fr);
+}
+.stats button {
+  text-align: left;
+  padding: 16px;
+  background: #f0eeff;
+  font-size: 14px;
+  border-radius: 15px;
+}
+.stats b {
+  display: block;
+  font-size: 32px;
+}
