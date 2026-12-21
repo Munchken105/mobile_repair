@@ -74,6 +74,54 @@ Proposed: a TypeScript API and PostgreSQL. Use a documented API that a future mo
 
 ## Open decisions
 
-- Before detailed layouts: service origin, distance rule and limit; launch devices and repairs; estimate source and fees; branding.
-- Before prototype approval: account timing and recovery if the phone is broken; notification channels; who can quote, assign and refund; number of vans and technicians; appointment holds, rescheduling, cancellation, refund and warranty rules.
-- Before backend integration: payment and mapping providers, tax handling, address retention, hosting region and monthly budget.
+These are proposals for discussion, not approved settings. Numerical examples are pilot targets, not actual prices, legal limits or operating commitments.
+
+### Before detailed layouts
+
+| Decision | Recommendation and case | Tradeoff or missing input |
+| --- | --- | --- |
+| Service origin | Use a fixed dispatch base for eligibility. A customer's coverage shouldn't change when a van moves. Use the previous stop for actual scheduling. | A fixed base misses some convenient stops. Allow owner review at the edge. Need city, country and starting point; don't publish a home address. |
+| Radius and route | Pilot a 10-mile (16 km) driving limit and flag trips over 30 minutes each way for review. Bridges and traffic can make a straight-line circle misleading. | Test real addresses at peak hours before choosing the limit. A 45-minute job plus two 30-minute drives uses 105 minutes before setup; check earnings against that whole time. |
+| Supported phones | Start with model variants for which you have tools, reliable parts and a repeatable test. Pick the first models from local inquiries and supplier availability. Include “Not listed” for manual review. | A long list attracts more leads but ties up stock and risks wrong-part visits. Need actual models and supplier list. |
+| Repair menu | Start with screens and batteries on supported devices. Route charging issues to diagnosis before promising a port replacement. | Narrower menu, but fewer uncertain jobs in a van. Confirm skills, safe working conditions and available tools before listing a repair. |
+| Estimate source | Maintain a dated price table by model, repair and part grade. Use landed part cost, labor, overhead and margin. Flag stale or missing entries for review rather than guessing. | Manual updates are simpler to audit than supplier automation but need an owner. Use clearly marked examples in design only. |
+| Travel and fees | Include ordinary travel in the displayed in-area price. Show any exceptional travel, diagnostics and applicable tax separately before acceptance. No surprise call-out fees. | A flat price is easy to compare but can erase profit on long trips. Revisit zones after measuring actual travel. Decide whether to charge for diagnosis. |
+| Brand | Use a short expandable name with “Phone repair at your door” prominent on the van and homepage. Lead with the estimate and explain testing before the customer pays. | A descriptive phone-only name needs less explanation but limits expansion. See shortlist below. |
+
+### Before prototype approval
+
+| Decision | Recommendation and case | Tradeoff or missing input |
+| --- | --- | --- |
+| Account timing | Let people see coverage and an estimate first. Require an account at submission, preserving the draft. | Less friction upfront than sign-in on arrival; anonymous estimates need rate limits. |
+| Recovery | Offer verified email access from a laptop or borrowed device, short-lived single-use recovery links and session revocation. Never depend solely on SMS to the broken phone. | Email can also be inaccessible. Define a support verification path; a job number alone is not proof of identity. |
+| Notifications | Use account history and email for quotes, receipts and decisions. Offer opted-in SMS for arrival changes with an alternate contact option. | SMS is timely but costs money and may be unreadable. Keep sensitive details behind sign-in and respect opt-outs. |
+| Permissions | Owner sets prices, approves quotes, assigns visits and issues refunds. Technicians see only assigned work, propose changes and record checks. | Owner can become a bottleneck. Add a separate dispatcher role later if needed, without payment privileges. |
+| Staffing and vans | Model technicians and vans separately. Start with one calendar per actual van and reserve both resources for each visit, including travel. | Two technicians sharing one van cannot take it to two addresses. Need fleet size, shifts and whether anyone works in pairs. |
+| Offer and hold | Pilot a 60-minute hold from offer issuance; reserve stock and capacity when offering, revalidate at checkout. Show local expiry and a request-new-time action. Expire open checkout when the hold ends. | Long holds block other jobs; short ones penalize customers with broken phones. Don't reset the deadline on refresh. Reconcile any payment racing expiry. See [Checkout expiration](https://docs.stripe.com/payments/checkout/managing-limited-inventory). |
+| Rescheduling | Allow free changes before dispatch, keeping the old slot until the replacement is secured atomically. Carry over payment if unchanged; disclose and settle any difference. | More scheduling logic, but customers don't lose their booking or pay twice. After dispatch, route changes to the owner. |
+| Cancellation and no-show | Propose full refund before dispatch. After departure, log arrival and contact attempts for owner review. Start without an automatic penalty. | Absorbs wasted travel. Only introduce a clearly disclosed, locally permitted fee if actual losses justify it. |
+| Refunds | If we cancel or cannot deliver the agreed repair, offer a full refund or customer-chosen rebooking. For partial work, document what was authorized and agree on a remedy; don't invent deductions afterward. | Costs more than blanket store credit but makes prepayment easier to trust. Refund to the original method and show progress. |
+| Handoff and warranty | Require witnessed visual and functional checks. No extra voluntary warranty beyond verified replacement-part defects. Recommend covering the faulty part, fitting and return trip so the customer isn't charged twice. | A part-only remedy costs less but may leave the customer paying to fix the same fault. Confirm duration, diagnosis cost and remedy after checking local rules and supplier terms. See [handoff and claims](./SERVICE.md#witnessed-handoff). |
+
+### Before backend integration
+
+| Decision | Recommendation and case | Tradeoff or missing input |
+| --- | --- | --- |
+| Payment provider | Prefer [Stripe-hosted Checkout](https://docs.stripe.com/checkout/fulfillment) for online prepayment and server verification. Evaluate a point-of-sale-first alternative if in-person collection becomes central. | A hosted page gives less styling control. Verify local availability, fees, payout timing, dispute support and PCI requirements. Follow the [payment controls](./SERVICE.md#payment-before-dispatch). |
+| Maps | Pilot [Google Routes](https://developers.google.com/maps/documentation/routes/compute_route_directions) for road distance and duration. Compare against Mapbox on the same local addresses, routes and expected volume. | Routes cost more effort than a simple circle. Check usage terms and costs. If routing fails, offer manual review, not an automatic rejection or charge. |
+| Tax | Keep parts, labor, travel and discounts separate; verify local taxability, registrations and sourcing before configuring rates. Calculate on the server and preserve the breakdown used for the paid quote. | One flat rate is easy but may be wrong. Compare a validated local setup with a tax service as coverage expands. Need jurisdiction and currency. |
+| Address retention | Limit technician access to the assigned visit, then remove it. Propose deleting transient directions and access instructions at closure. Keep exact addresses only for documented operational, claim, accounting or legal needs; separate saved addresses by opt-in. | Less convenience for repeats, lower privacy exposure. Define deletion periods for records, logs and backups, with dispute/legal holds, before launch. |
+| Hosting region | Use one AWS region near customers that meets data requirements, with tested backups and recovery. | Less overhead than multiple regions but a regional outage remains a risk. Need launch location and acceptable downtime. |
+| Monthly budget | Compare small production and staging configurations in the [AWS calculator](https://calculator.aws/). Include database, backups, networking, logs, maps and messages; track processing fees per job separately. Set [budget alerts](https://docs.aws.amazon.com/cost-management/latest/userguide/budgets-managing-costs.html) at 50%, 80% and 100% of the agreed ceiling. | Alerts do not guarantee a spending cap. Need monthly ceiling, likely requests and paid jobs per month before sizing; don't trade away backups or payment security. |
+
+### Name shortlist
+
+| Candidate | What it communicates | Weakness |
+| --- | --- | --- |
+| **MendMile** — first choice | Repair plus travel, easy to say, room to add tablets and laptops. | Needs a phone-repair descriptor. |
+| **CurbCircuit** | On-location electronics work; distinctive on a van. | Harder to spell after hearing it once; might sound electrical. |
+| **Pocket Pitstop** | Friendly and memorable; suggests a quick fix. | Can sound automotive or imply a storefront. Less suitable for larger devices. |
+
+Suggested van layout: **MendMile** / **Phone repair at your door** / **Get an estimate** with a short URL once secured. For the homepage, test “We fix it. You test it before we leave.” Avoid unsupported promises about speed or guarantees.
+
+Preliminary web search only. Skip MendRoute because a [repair app already uses that name](https://apps.apple.com/us/app/mendroute/id6840330956). Before buying a domain or wrapping a van, check similar spellings and pronunciations, local competitors, business registries, trademark databases, domains and social handles. For a US launch, see the [USPTO clearance checklist](https://www.uspto.gov/trademarks/search/comprehensive-clearance-search-similar-trademarks). No name is cleared or registered yet.
