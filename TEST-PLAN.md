@@ -33,6 +33,19 @@ Use synthetic data. A row with several equivalent inputs uses one shared test wi
 | H2 | Customer finds a dead touch zone, declines or cannot test. | Return phone, record reason and block normal completion. A witnessed retest can resolve it without erasing the first result. | Recording a false pass or pressuring a customer to sign. |
 | H3 | Customer reports a suspected faulty replacement part after passing handoff. | Open review linked to the installed part. Do not reject because of handoff or an invented deadline. | Missing intermittent defects and defeating the stated exception. |
 
+## Van inventory — proposed launch cases
+
+Review these alongside the [stock workflow](./PLAN.md#inventory-tracking). Use the existing S1/S2 scheduling setup for the first two checks, not a second copy of the entire booking flow.
+
+| ID | Setup and action | Expected result | Specific failure prevented |
+| --- | --- | --- | --- |
+| I1 | Two non-overlapping jobs compete for the last compatible screen. A similar but incompatible SKU is also on hand. | Exactly one reservation succeeds. The other request waits for parts, not checkout. | Scheduling alone won't catch selling the same screen twice or substituting the wrong model. |
+| I2 | Confirm a held part, change the appointment, then cancel twice. Also exercise the release path on offer expiry. | One hold survives confirmation and rescheduling; unused stock returns once. Late payment cannot reclaim a reallocated unit. | Leaked holds hide stock; repeated release invents stock. |
+| I3 | Assigned technician submits the same installation twice, then a customer reports a faulty part. | Consume once, preserve the job and lot link, and exclude the returned unit from availability until inspection. | A retried submission or failed handoff must not corrupt the count or put a bad part back in service. |
+| I4 | Reach the configured low-stock threshold, then record a restock and a correction. Try the same correction as an unauthorized technician. | Alert reflects available units; only authorized adjustments succeed, with actor, time and reason preserved. | Prevents silent shrinkage and missed reorders. |
+
+Home technology stays covered by UI1 as an inactive preview. Add installation-specific cases only after the scope and legal requirements are confirmed.
+
 ## Conditional cases — keep only if the feature ships
 
 | ID | Setup and action | Expected result | Why it matters |

@@ -13,6 +13,8 @@ Status: planning. No implementation yet. Review each phase together before start
 - Check eligibility using a travel radius. Show an estimate before the customer submits a request.
 - Customers request preferred times, not instant bookings. They use an account to review the final quote and track their jobs. Full payment before dispatch is the preferred flow, subject to the New York review below.
 - The dashboard serves an owner and technicians. Plan for assignment and separate permissions.
+- Track repair parts in the van against individual jobs. See [inventory tracking](#inventory-tracking).
+- Include **Home technology** as a future category, starting with camera installation. Phone repair remains the only bookable launch service.
 - At handback, the customer must visually inspect the phone and personally test the repair in front of the technician. Technician-only checks cannot substitute for this.
 - Business intent: no additional voluntary post-service warranty except for a clearly defective replacement part. **Coverage duration: OPEN — owner will decide later.** No default duration, claim cutoff or automatic rejection. Preserve mandatory rights. Exact terms and remedies need local review before publication.
 
@@ -71,16 +73,39 @@ Keep the original sketch's service order, but present each service like an app o
 | **Phone repair — We come to you** | Plumbing | Electrical |
 | Garage door repair | Home improvement / handyman | Roofing |
 | Computer & IT | Moving services | Concrete services |
-| Excavation | Exterminator / pest control | Unassigned |
+| Excavation | Exterminator / pest control | Home technology |
 
-Labels are accepted for prototyping and can change later. The blank space is room to grow, not an empty card to render.
+The twelfth slot now previews home technology. Keep it separate from computer support, electrical work and general home improvement.
 
 **Selected layout: Option A — service directory**
 
-- **Prototype:** Use a four-column home-screen grid on desktop and mobile. Give each service a distinct rounded-square app icon with a short label below. Keep phone repair first in emerald, show a lock badge on inactive services and explain availability above the grid. A bottom dock contains “Phone repair — We come to you” and “Get an estimate.” No other service can be booked. Reflow columns on narrow screens if needed for readable labels.
+- **Mobile:** Keep the four-column home-screen grid and estimate dock. Fill the last slot with a locked Home tech icon. No other service can be booked.
+- **Desktop:** Combine a phone-repair hero, illustrated van and skyline with an interactive service directory, three-step explanation, illustrative coverage map and footer. Preview future services without promising availability. Retain the earlier desktop grid for comparison.
 - **Interaction:** Phone repair → check coverage → identify phone and issue → optional damage photos → estimate or manual review → request a visit. A direct phone-repair link skips the picker. No extra category step for returning phone customers.
 - **Scope:** Keep category labels and availability separate from phone-specific questions. No plumbing or electrical forms, trade pricing, contractor onboarding, multi-trade dispatch or payments in the first release. When another service launches, define its questions, permissions, qualifications and tests then.
 - **Brand:** Use a service-neutral parent name and “Phone repair at your door” as the phone category's description, not a permanent promise for every category. The name remains undecided.
+
+### Home technology — future service
+
+- Camera installation is the first requested offering. Related candidates: video doorbells, Wi-Fi and mesh networks, smart lighting, hubs and TV setup. Decide which devices and installation types to support before advertising them. No credentials, camera feeds or real installation requests in the prototype.
+- Proposed visit: confirm equipment ownership, mounting permission, indoor/outdoor placement, power, network and cable needs. Quote hardware and labor separately. Have the customer sign in themselves, test live view and alerts with them, hand over sole account control and remove technician access. Never retain customer passwords or footage.
+- Before advertising or enabling bookings, review the specific work and territory. [NY Department of State, 19 NYCRR §195.2(b), page 8](https://dos.ny.gov/system/files/documents/2024/05/security_0.pdf#page=8) requires licensing for covered video surveillance work, including monitoring movement or intrusion. Check applicable exemptions, employee credentials, local wiring permits, privacy and recording rules, and [NYC](https://portal.311.nyc.gov/article/?kanumber=KA-01808) and [Nassau](https://www.nassaucountyny.gov/3464/About-Licensing) contractor requirements. Do not treat repair licensing as camera-installation approval.
+
+### Inventory tracking
+
+**Goal:** Before offering a visit, know whether the right part is physically in the van and free for that job. Start with one van. The following workflow is proposed for review.
+
+| Stage | Dashboard behavior | Why |
+| --- | --- | --- |
+| Receive | Owner records SKU, part type, compatible model variants, grade, supplier, cost, quantity, bin and lot/serial if available. | Similar screens can look identical and still be incompatible. |
+| Quote | Show on-hand, reserved, quarantined and available counts. Hold compatible units with the offer in the same transaction as the slot. Block a firm offer on shortage and flag “Waiting for parts.” | Two customers cannot both get the last screen. |
+| Confirm or release | Carry the same hold into confirmation. Release unused parts once on expiry, decline or cancellation. Preserve reservations on a time change; recheck changed parts before switching. | Payment retries and reschedules must not double-count stock. |
+| Use or return | Assigned technician verifies SKU and records installation against the job. Reduce on-hand and reserved together. Release unused units or quarantine damaged ones. A failed handoff does not automatically put an installed part back. | Counts reflect physical use, not whether the job was marked complete. |
+| Reconcile | Owner reviews low-stock alerts, counts, corrections with reasons, supplier returns and defective-part claims linked to the original job. Quarantine returns until inspected. | Supports reordering and tracing defects without reselling faulty parts. |
+
+Available = physical on-hand − active reservations − quarantined units. Keep these buckets disjoint; no negative balances. Record a dated movement history with actor, SKU, quantity, reason and job when applicable. Correct mistakes with reversing entries rather than erasing history. Keep costs and adjustments owner-only. Low-stock thresholds are per SKU, not an automatic purchase order.
+
+**Illustrative check:** Two screens in the van, one quarantined, one held → zero available. Cancelling the job frees one. Installing it instead leaves one quarantined and zero available. Decide initial stock, thresholds and whether an off-van storage location is needed before implementation. Barcode scanning and automated purchasing can wait.
 
 ### Feature priorities for the prototype
 
@@ -114,7 +139,7 @@ Proposed stack: React, TypeScript, Vite, Tailwind CSS. Use typed mock data behin
 1. Set up the project, routing, design tokens, shared controls, and test harness.
 2. Build coverage, device selection, simulated damage photos, estimate, account, and request flow.
 3. Build offer review, simulated checkout, tracking, and history.
-4. Build owner queue, quoting, scheduling, and assignment.
+4. Build owner queue, quoting, scheduling, assignment and mock inventory views: stock list, part details, movement history and job-linked reservations. Add technician use/return controls.
 5. Build technician views and connect the mock job across roles. Demonstrate both successful handoff and a failed test routed to the owner.
 
 **Gate:** Compare against Figma at phone and desktop widths. Walk through the prototype scenarios in the browser. Check keyboard use, focus, labels, contrast, touch targets, and error recovery. Run type checks, lint, tests and production build. Review diffs and demo before backend work.
@@ -130,7 +155,7 @@ Review [TEST-PLAN.md](./TEST-PLAN.md) together before any backend implementation
 Proposed: a TypeScript API and PostgreSQL. Use a documented API that a future mobile client can also use. Share types and validation where useful; don't assume web screens transfer directly to native mobile.
 
 1. Define API contracts, database migrations and test fixtures for accounts, roles, addresses, devices, repairs, jobs, quote versions, appointments, assignments, payments, refunds, and status history. Enforce ownership and staff permissions on the server.
-2. Implement coverage checks and server-calculated estimates. Save the price breakdown the customer saw. Build request review, scheduling, expiring holds and conflict checks in database transactions.
+2. Implement coverage checks and server-calculated estimates. Save the price breakdown the customer saw. Build request review, scheduling, part movements, job reservations, expiring holds and conflict checks in database transactions after inventory cases are approved and written.
 3. Integrate hosted checkout (Stripe proposed). Charge the accepted quote version only. Verify payment notifications, handle retries without duplicate charges or bookings, and reconcile refunds. Never store card details.
 4. Connect dispatch, status history, notifications, witnessed handoff, claims and completion. Run the approved [acceptance tests](./TEST-PLAN.md).
 5. Compare AWS cost and operating effort before provisioning. Candidate setup: private S3 origin with CloudFront for the web UI, a managed API service, and private RDS PostgreSQL. Separate staging and production. Set up HTTPS, secrets, redacted logs, alarms, spending alerts, backups and restore tests.
