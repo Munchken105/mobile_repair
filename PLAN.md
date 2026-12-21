@@ -19,9 +19,31 @@ See [payment controls and handoff checklist](./SERVICE.md) and the [test-first p
 
 ### New York launch checks
 
-- NYC [DCWP licensing guidance](https://www.nyc.gov/site/dca/businesses/license-checklist-electronics.page) covers service dealers. Confirm how to license and document a mobile van, including any separate requirements for the Long Island locations served outside NYC.
-- [NYC rule 2-251](https://codelibrary.amlegal.com/codes/newyorkcity/latest/NYCrules/0-0-0-17075) addresses charges for unperformed repairs, written estimates, authorization and non-waiver at return. Show written terms and obtain approval before work. Confirm with DCWP or local counsel how advance collection applies to van repairs before fixing the payment tests or enabling charges. If needed, consider authorization before dispatch and capture after work, with an expiry/failure path. This alternative is not yet selected. Check which [premises](https://codelibrary.amlegal.com/codes/newyorkcity/latest/NYCrules/0-0-0-156416) or [home](https://codelibrary.amlegal.com/codes/newyorkcity/latest/NYCrules/0-0-0-156417) disclosures apply to the van.
-- Keep the acknowledged handoff separate from any waiver. Check New York warranty requirements before publishing coverage terms.
+**Review at each release, not just before the first payment.** Sources checked December 21, 2026. These are planning checks, not legal clearance. Unchecked items are open. Recheck current rules when the service, territory, collection of data or payment flow changes.
+
+#### Before sharing a public prototype
+
+- [ ] **Make the demo unmistakable.** Show “Prototype — no real bookings or payments” on every entry path, including shared links. Use “Try a sample repair” and “Simulate payment.” Mark every amount, appointment and receipt as an example. No live service offers, fabricated license numbers, guaranteed arrival times or warranty promises. Keep future trades clearly unavailable.
+- [ ] **Run a demo-only walkthrough.** Use fictional customers, preset addresses and simulated checkout. Verify that direct links and finish buttons cannot create a real account, send a message, collect card details, book the van or dispatch anyone. Check network requests, logs and analytics for personal form data. A waitlist or contact form collecting real details needs a separate privacy review.
+- [ ] **Review public copy before publishing.** A demo label is not a legal exemption. If the page promotes a real business, solicits repairs or takes requests, complete the relevant advertising and licensing checks below first, even without checkout. If still unclear, use a private design review instead of public promotion.
+
+#### Before advertising or accepting real requests in each area
+
+| Area | Review and evidence to record |
+| --- | --- |
+| Queens / NYC | [NYC definitions](https://codelibrary.amlegal.com/codes/newyorkcity/latest/NYCadmin/0-0-0-219220) include telephones. Verify the [DCWP electronics license](https://www.nyc.gov/site/dca/businesses/license-checklist-electronics.page) for the business and how a van satisfies location and posting rules. Match public copy, van signage and receipts to the [inspection checklist](https://www.nyc.gov/assets/dca/downloads/pdf/businesses/DCWPInspectionChecklist-Electronics.pdf) and [advertising rule](https://codelibrary.amlegal.com/codes/newyorkcity/latest/NYCrules/0-0-0-17089). Include required license identification, distinguish coverage from a storefront, and omit warranty claims until terms are settled. |
+| Nassau County | [County code §§21-28.1–2 and 21-28.10](https://www.nassaucountyny.gov/DocumentCenter/View/53074/Nassau-County-Administrative-Code?bidId=) includes telephones and advertising or accepting requests. Verify [county licensing](https://www.nassaucountyny.gov/1563/Licensing-Registrations) separately. Check the licensed business name, number and all price and warranty disclosures against the [service dealer regulations](https://www.nassaucountyny.gov/DocumentCenter/View/4141). Do not assume NYC approval carries over. |
+| Suffolk County and other municipalities, if included | Confirm exact towns served, county and local licensing, where the van may operate, and advertising rules before enabling them. No Suffolk coverage is assumed. A short driving distance alone does not establish permission to operate. |
+
+#### Before a live pilot, including a small test with real customers
+
+- [ ] **Estimate, consent and payment:** provide a written estimate and record authorization before work or changes. [NYC rule 2-251](https://codelibrary.amlegal.com/codes/newyorkcity/latest/NYCrules/0-0-0-17075) prohibits charges for repairs not made or parts not replaced. Confirm with DCWP or local counsel how prepayment applies to the van and whether [premises](https://codelibrary.amlegal.com/codes/newyorkcity/latest/NYCrules/0-0-0-156416) or [home](https://codelibrary.amlegal.com/codes/newyorkcity/latest/NYCrules/0-0-0-156417) disclosures apply. Decide between upfront collection and authorization followed by capture after work before approving payment tests.
+- [ ] **Nassau scheduling and cancellation:** the county sources above describe written signed agreements and changes, cancellation through midnight of the third business day, required notices and restrictions on starting early. Verify how online acceptance, van visits, notice delivery and any immediate-repair exception apply. Do not promise same-day service or treat a standard checkout checkbox as the separate signed statement described in the regulations. Apply required rights even after dispatch.
+- [ ] **Taxes:** for taxable sales or services, [NY registration instructions](https://www.tax.ny.gov/pdf/current_forms/st/dtf17i.pdf) require applying for a Certificate of Authority at least 20 days in advance. Verify authorization before selling, then check the quote and receipt against the applicable [address-specific tax rate](https://www.tax.ny.gov/bus/st/rates.htm).
+- [ ] **Data:** before real accounts or customer records, document what is collected, access, deletion periods, incident response and safeguards for covered private information under the [NY SHIELD Act](https://ag.ny.gov/resources/organizations/data-breach-reporting/shield-act). Never request a phone unlock code in the app.
+- [ ] **Handoff:** verify invoice, parts-return and safe battery handling procedures. Provide the required notices and a customer copy. Document observed results, not a liability waiver. Keep defective-part duration open until reviewed and agreed. Do not deny statutory remedies based on a passing test.
+
+**Release record:** for each applicable item, record the area, source and date rechecked, decision, reviewer, evidence reference and affected screen or test. Keep sensitive documents outside Git. Leave an unverified area or action disabled rather than blocking unrelated prototype work.
 
 ## Proposed booking flow
 
@@ -45,10 +67,10 @@ Use the sketch's three-column card arrangement as the desktop reference. The fir
 | --- | --- | --- |
 | **Phone repair — We come to you** | Plumbing | Electrical |
 | Garage door repair | Home improvement / handyman | Roofing |
-| Computer & IT | Moving services | Concrete services (?) |
-| Excavation (?) | Exterminator / pest control | Unassigned |
+| Computer & IT | Moving services | Concrete services |
+| Excavation | Exterminator / pest control | Unassigned |
 
-Confirm the two tentative labels from the sketch. The blank space is room to grow, not an empty card to render.
+Labels are accepted for prototyping and can change later. The blank space is room to grow, not an empty card to render.
 
 **Proposed Figma comparison:**
 
@@ -72,7 +94,7 @@ Confirm the two tentative labels from the sketch. The blank space is room to gro
 
 **Walkthrough:** A customer requests Tuesday afternoon. The owner can only offer Wednesday morning and needs a different part. The customer sees both changes before paying. Verify the technician sees the right address and the customer sees completion. Repeat with an out-of-area address, expired offer, failed payment, and unavailable part.
 
-**Gate:** Review the linked Figma prototype together. Record approved frame links, named Figma version, decisions, and unresolved questions in Git. No UI implementation before design approval.
+**Gate:** Review the linked Figma prototype together. Run the [public prototype checks](#before-sharing-a-public-prototype) before publishing a link. Record approved frame links, named Figma version, decisions, and unresolved questions in Git. No UI implementation before design approval.
 
 ## Phase 2 — Implement the approved UI
 
@@ -102,7 +124,7 @@ Proposed: a TypeScript API and PostgreSQL. Use a documented API that a future mo
 4. Connect dispatch, status history, notifications, witnessed handoff, claims and completion. Run the approved [acceptance tests](./TEST-PLAN.md).
 5. Compare AWS cost and operating effort before provisioning. Candidate setup: private S3 origin with CloudFront for the web UI, a managed API service, and private RDS PostgreSQL. Separate staging and production. Set up HTTPS, secrets, redacted logs, alarms, spending alerts, backups and restore tests.
 
-**Gate:** Demonstrate a complete staging booking with test payments, including failure and refund paths. Review security, recovery, operating costs and launch policies together before enabling live charges or deployment to production.
+**Gate:** Demonstrate a complete staging booking with test payments, including failure and refund paths. Review security, recovery, operating costs and the [New York launch checks](#new-york-launch-checks) for each enabled territory before any live pilot.
 
 ## Review and commit routine
 

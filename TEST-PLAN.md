@@ -7,6 +7,7 @@ Draft for review, not executed. For each ID, **keep, merge, defer or drop** base
 | ID | Action | Expected result | Why it matters |
 | --- | --- | --- | --- |
 | UI1 | Open the service picker on desktop and phone. Choose Phone repair; compare with a future trade. | Phone repair leads to coverage and estimate. Unavailable trades cannot start a booking. | Customers shouldn't mistake a preview for a service they can buy. One walkthrough covers all inactive cards. |
+| UI2 | Open a shared demo link directly at checkout and finish a sample visit. In the coded prototype, inspect network requests and resulting records. | Demo status is clear without seeing the homepage. No real customer information is submitted, no live charge or booking occurs, and no messages or dispatch are triggered. | A visitor can bypass the homepage disclaimer. A convincing prototype must not accidentally operate a real service. |
 
 ## Proposed backend acceptance cases
 
@@ -38,6 +39,7 @@ Use synthetic data. A row with several equivalent inputs uses one shared test wi
 | C1 | Use email recovery on another device, then reuse the link. | First valid use restores access without the broken phone; replay fails. | Prevents customer lockout and link reuse. |
 | C2 | A requested replacement slot gets taken during rescheduling. | Retain original booking and payment. | A failed move must not cost a customer the visit. |
 | C3 | Cancel before departure under the proposed full-refund policy. | Release capacity and initiate one refund or release an uncaptured hold. | P4 and P5 don't verify that cancellation actually triggers repayment. |
+| C4 | If Nassau is enabled and an applicable cancellation period restricts early work, request a same-day visit without the required documentation. | Show the required notice and prevent early work. Permit work once the confirmed waiting period ends or a valid exception is documented. | A free calendar slot and successful payment alone may not authorize the repair. Finalize this case only after the [local review](./PLAN.md#new-york-launch-checks). |
 
 ## Review before coding
 
