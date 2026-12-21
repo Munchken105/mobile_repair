@@ -52,7 +52,7 @@ See [payment controls and handoff checklist](./SERVICE.md) and the [test-first p
 
 1. Customer checks coverage, picks a phone and repair, and sees an estimate with a breakdown. Clearly distinguish the estimate from the final charge. Offer manual review when pricing is unavailable.
 2. Customer signs in or registers, confirms the service address and contact details, selects preferred windows, and submits. Show “Request received — not booked yet.” Preserve entered details through sign-in.
-3. Owner checks parts, repair duration, technician availability, and travel between jobs. Offer a specific arrival window with an itemized final quote, or propose another time. Explain any change from the estimate.
+3. Owner checks parts, repair duration, technician availability, and travel between jobs. If stock is missing, follow [special-order review](#special-order-review) before offering a time. Otherwise offer a specific arrival window with an itemized final quote, or propose another time. Explain any change from the estimate.
 4. Temporarily hold capacity for the offer. Show the expiry time, total, cancellation terms, and actions to accept and pay, request another time, or decline. Release expired holds. Agree on hold duration and late-payment handling before implementing checkout.
 5. Confirm the booking only after verified payment and a valid reservation. Show pending payment separately; never ask a customer to pay twice while verification is pending. Flag late payments without capacity for owner resolution, not dispatch.
 6. Assigned technician sees the visit, updates progress, and records the outcome. Customer sees status and receipt, not internal notes. If the work changes, pause for a revised quote and explicit approval before extra work or charges.
@@ -114,9 +114,10 @@ Available = physical on-hand − active reservations − quarantined units. Keep
 1. **Customer:** Show “This screen isn’t in stock. Request an estimate and we’ll check whether we can order it.” Keep the device, issue, location and any selected photo. A request is not a purchase or appointment.
 2. **Owner:** Review the request in “Parts to source.” Check the exact variant, supplier availability, cost and expected delivery. Decline with a customer-facing explanation, or accept and send an itemized estimate. Show the customer's part price, labor, any shipping or travel charges, estimated tax and total. Mark unknown delivery dates as unconfirmed. Keep supplier cost private.
 3. **Customer:** Review the estimate and accept or decline. Owner acceptance alone does not authorize a supplier order or charge. No van slot is held by the estimate.
-4. **Proposed fulfillment:** Track any authorized order against the request. Ordered stock is not available stock. After receiving and checking the correct part, allocate it to the intended job before offering a visit. Reuse the normal scheduling, quote acceptance and verified full-payment-before-dispatch checks. Never charge a prepaid amount twice.
+4. **Selected payment policy (A):** After customer acceptance, collect the quoted customer-facing part price upfront. Only verified capture authorizes the owner to place the supplier order. Show “Part paid — visit not booked.” Do not reserve van time or mark the supplier order placed just because payment cleared.
+5. **Receive and schedule:** Track the order against the request. Inbound stock is not available stock. Verify the received part and allocate it to the intended job before offering a visit. Show the final itemized total, credit the verified part payment once, and collect only the remaining balance after the customer accepts the visit offer. Require full verified payment before dispatch.
 
-**Open:** Decide what triggers the supplier order, when to collect payment, and what happens if the customer cancels or the supplier cannot deliver. Do not enable purchasing or charging from this estimate until those terms are settled. Add the customer and owner states to the next prototype review.
+**Open:** Set cancellation and refund terms before and after supplier purchase, including supplier non-delivery. Do not assume the upfront payment is nonrefundable. Resolve tax timing and the New York review before live collection. Add both payment stages to the next customer and owner prototype review.
 
 ### Feature priorities for the prototype
 

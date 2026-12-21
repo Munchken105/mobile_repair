@@ -54,7 +54,13 @@ Review these alongside the [stock workflow](./PLAN.md#inventory-tracking). Use t
 | I4 | Reach the configured low-stock threshold, then record a restock and a correction. Try the same correction as an unauthorized technician. | Alert reflects available units; only authorized adjustments succeed, with actor, time and reason preserved. | Prevents silent shrinkage and missed reorders. |
 | I5 | Start with an authorized special order linked to a job. Check availability in transit, on receipt of the wrong variant, then on receipt of the correct screen. | Neither an inbound nor a mismatched screen can satisfy the job. Allocate the verified unit once to the intended request; another job cannot claim it. Check scheduling separately. | Prevents promising an undelivered part or selling a customer’s special order to someone else. |
 
-B5 and I5 are proposed for [special-order review](./PLAN.md#special-order-review). I5 starts after authorization so it does not assume a deposit or payment schedule. Reuse I1 for competing requests and P3 for payment retries.
+### Special-order payment — proposed acceptance case
+
+| ID | Setup and action | Expected result | Specific failure prevented |
+| --- | --- | --- | --- |
+| P11 | Customer accepts an iPhone 6 estimate with a $60 part. Try pending, failed and verified upfront payments. After correct receipt and allocation, accept a $150 final total. Replay each payment notification. | Only verified $60 capture enables one supplier purchase, never a booking or dispatch. Credit $60 once; collect only $90. Confirm once with a valid slot and $150 verified across both payments. A pending balance blocks dispatch. | Prevents ordering on an unpaid promise, charging twice for the part or dispatching after only the first payment. |
+
+Amounts are illustrative. [Special-order payment timing](./PLAN.md#special-order-review) is selected; B5, I5 and P11 remain for test review. B5 covers owner decisions, I5 covers physical receipt and P11 covers the two-stage balance. Reuse P3 for retries per stage, P5 for refund limits per capture and P10 for reconciliation by stage. Do not assume special-order refund terms in C3.
 
 Home technology stays covered by UI1 as an inactive preview. Add installation-specific cases only after the scope and legal requirements are confirmed.
 
