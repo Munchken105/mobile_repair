@@ -64,7 +64,7 @@ Use the [Figma work tracker](./FIGMA.md) as the index for pages 00–09, frame I
 
 ### Homepage — “What do you need help with?”
 
-Use the sketch's three-column card arrangement as the desktop reference. The first card leads directly to the mobile repair flow. The grid below is the expansion concept, not a list of services currently offered.
+Keep the original sketch's service order, but present each service like an app on a phone home screen. The table below is the original category inventory, not the current column layout or a list of live services.
 
 | Left | Center | Right |
 | --- | --- | --- |
@@ -77,7 +77,7 @@ Labels are accepted for prototyping and can change later. The blank space is roo
 
 **Selected layout: Option A — service directory**
 
-- **Prototype:** Lead with the grid from the sketch, not a separate featured-service banner. Put “Phone repair — We come to you” first with an emerald “Get an estimate” action. Use consistent cards, ample whitespace and short names. All other trades say “Not yet available” and have no booking action. Keep phone repair first on smaller screens; test two columns and stack if labels wrap poorly. Pair color with status text.
+- **Prototype:** Use a four-column home-screen grid on desktop and mobile. Give each service a distinct rounded-square app icon with a short label below. Keep phone repair first in emerald, show a lock badge on inactive services and explain availability above the grid. A bottom dock contains “Phone repair — We come to you” and “Get an estimate.” No other service can be booked. Reflow columns on narrow screens if needed for readable labels.
 - **Interaction:** Phone repair → check coverage → identify phone and issue → optional damage photos → estimate or manual review → request a visit. A direct phone-repair link skips the picker. No extra category step for returning phone customers.
 - **Scope:** Keep category labels and availability separate from phone-specific questions. No plumbing or electrical forms, trade pricing, contractor onboarding, multi-trade dispatch or payments in the first release. When another service launches, define its questions, permissions, qualifications and tests then.
 - **Brand:** Use a service-neutral parent name and “Phone repair at your door” as the phone category's description, not a permanent promise for every category. The name remains undecided.

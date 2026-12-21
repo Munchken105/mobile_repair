@@ -2,7 +2,7 @@
 
 [Product plan](./PLAN.md) · [Test cases](./TEST-PLAN.md) · [Service rules](./SERVICE.md)
 
-**Current checkpoint:** 1A — [first wireframe review](https://www.figma.com/design/YgcldRBsBcr6pXf1ZKPQrL?node-id=2-6). Saved version **1A.1 — Directory to estimate** (2435467909651654138). Editable static frames, not yet a clickable prototype. MendMile, locations, prices and photos are placeholders.
+**Current checkpoint:** 1A — [wireframe review](https://www.figma.com/design/YgcldRBsBcr6pXf1ZKPQrL?node-id=2-6). The live 02-01 frames now use an app grid. The earlier card layout is preserved in Figma version **1A.1 — Directory to estimate** (2435467909651654138). Editable static frames, not yet a clickable prototype. MendMile, locations, prices and photos are placeholders.
 
 **Next review:** 02-01 to 02-04, mobile and desktop. Can a customer find the only bookable service, describe an unlisted phone, add or skip a damage photo and understand whether the price is an estimate?
 
@@ -40,7 +40,7 @@ The customer requests Tuesday afternoon and adds an optional parking note. The o
 
 | Frame ID | Screen | Include in review | Behavior reference |
 | --- | --- | --- | --- |
-| 02-01 | Service directory | Sketch grid, phone first, other services inactive, demo notice | UI1, UI2 |
+| 02-01 | Service directory | Four-column app grid, distinct service icons, locked previews, phone repair estimate dock and demo notice | UI1, UI2 |
 | 02-02 | Coverage | Example address selection, inside, outside and uncertain results | B3 |
 | 02-03 | Phone and damage | Model search, manual entry, issue description, optional sample photo, preview, remove, retry and skip | B2, UI3 |
 | 02-04 | Estimate / review needed | Itemized example or manual review, attachment summary, edit and request actions | B1, B2 |
@@ -54,3 +54,28 @@ At each review, record the named Figma version, frame IDs, decision, next change
 | Review | Decision | Still open |
 | --- | --- | --- |
 | Design brief | Palette C, directory A, ten-page structure, placeholders and priority for damage photos | Final branding, theme support, imagery, live upload limits and retention, faulty-part duration |
+| 02-01 / In review | Updated both existing frames in place. Verified mobile and desktop in the browser. [Tabler Icons](https://github.com/tabler/tabler-icons) supply the service symbols; lock badges use Simple Design System. | Review whether each service is recognizable and the phone repair action is clear. New named version pending Figma MCP availability. |
+
+## Service icon license
+
+    MIT License
+
+    Copyright (c) 2020-2026 Paweł Kuna
+
+    Permission is hereby granted, free of charge, to any person obtaining a copy
+    of this software and associated documentation files (the "Software"), to deal
+    in the Software without restriction, including without limitation the rights
+    to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+    copies of the Software, and to permit persons to whom the Software is
+    furnished to do so, subject to the following conditions:
+
+    The above copyright notice and this permission notice shall be included in all
+    copies or substantial portions of the Software.
+
+    THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+    IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+    FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+    AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+    LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+    OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+    SOFTWARE.
