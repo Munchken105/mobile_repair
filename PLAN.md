@@ -1,6 +1,6 @@
 # Mobile phone repair van — web app plan
 
-Status: planning. No implementation yet. Review each phase together before starting the next. Items marked proposed are recommendations, not approved business rules.
+Status: Phase 2 — frontend prototype. Figma 1B.1 approved for UI implementation. Review each phase together before starting the next. Items marked proposed are recommendations, not approved business rules.
 
 ## Decisions so far
 

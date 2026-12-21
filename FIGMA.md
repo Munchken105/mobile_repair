@@ -4,7 +4,7 @@
 
 ## Resume here
 
-**In review: 1B.1 — Accounts, visits and staff dashboards** (Figma version 2435539619500948387). [Customer · desktop](https://www.figma.com/proto/YgcldRBsBcr6pXf1ZKPQrL/Mobile-Repair?page-id=0%3A1&node-id=50-9207&scaling=contain&content-scaling=fixed&starting-point-node-id=50%3A9207) · [Customer · mobile](https://www.figma.com/proto/YgcldRBsBcr6pXf1ZKPQrL/Mobile-Repair?page-id=0%3A1&node-id=50-9209&scaling=contain&content-scaling=fixed&starting-point-node-id=50%3A9209) · [Owner · desktop](https://www.figma.com/proto/YgcldRBsBcr6pXf1ZKPQrL/Mobile-Repair?page-id=0%3A1&node-id=43-3347&scaling=contain&content-scaling=fixed&starting-point-node-id=43%3A3347) · [Technician · mobile](https://www.figma.com/proto/YgcldRBsBcr6pXf1ZKPQrL/Mobile-Repair?page-id=0%3A1&node-id=43-3359&scaling=contain&content-scaling=fixed&starting-point-node-id=43%3A3359).
+**Approved: 1B.1 — Accounts, visits and staff dashboards** (Figma version 2435539619500948387). [Customer · desktop](https://www.figma.com/proto/YgcldRBsBcr6pXf1ZKPQrL/Mobile-Repair?page-id=0%3A1&node-id=50-9207&scaling=contain&content-scaling=fixed&starting-point-node-id=50%3A9207) · [Customer · mobile](https://www.figma.com/proto/YgcldRBsBcr6pXf1ZKPQrL/Mobile-Repair?page-id=0%3A1&node-id=50-9209&scaling=contain&content-scaling=fixed&starting-point-node-id=50%3A9209) · [Owner · desktop](https://www.figma.com/proto/YgcldRBsBcr6pXf1ZKPQrL/Mobile-Repair?page-id=0%3A1&node-id=43-3347&scaling=contain&content-scaling=fixed&starting-point-node-id=43%3A3347) · [Technician · mobile](https://www.figma.com/proto/YgcldRBsBcr6pXf1ZKPQrL/Mobile-Repair?page-id=0%3A1&node-id=43-3359&scaling=contain&content-scaling=fixed&starting-point-node-id=43%3A3359).
 
 **From the beginning:** [Desktop homepage](https://www.figma.com/proto/YgcldRBsBcr6pXf1ZKPQrL/Mobile-Repair?page-id=0%3A1&node-id=29-127&scaling=contain&content-scaling=fixed&starting-point-node-id=29%3A127) · [Mobile homepage](https://www.figma.com/proto/YgcldRBsBcr6pXf1ZKPQrL/Mobile-Repair?page-id=0%3A1&node-id=2-8&scaling=contain&content-scaling=fixed&starting-point-node-id=2%3A8). Choose **Phone repair → Continue to phone details → See estimate → Continue to request**. For the returning-customer path, choose **My account**.
 
@@ -19,7 +19,7 @@ The prototype uses fictional data and fixed snapshots. “Demo” links jump bet
 5. **Technician:** Check the assigned stop, record intake, verify unit 084 and record installation. Test fit, display and touch with the customer. Each check can pass, fail or be unavailable. Return the device even when checks fail.
 6. **Customer and technician:** Record the customer’s response separately from the technician witness action. Open the [service record](https://www.figma.com/design/YgcldRBsBcr6pXf1ZKPQrL/Mobile-Repair?node-id=43-3339), then try a suspected part defect. The [payment receipt](https://www.figma.com/design/YgcldRBsBcr6pXf1ZKPQrL/Mobile-Repair?node-id=43-3345) also remains accessible on unresolved visits.
 
-**Next review:** Are price and time changes clear? Can the owner tell why departure is blocked? Do the checks make it obvious who confirms each step? These designs do not settle payment timing, policy terms or legal review. Stay in Figma until approval.
+**Next review:** Are price and time changes clear? Can the owner tell why departure is blocked? Do the checks make it obvious who confirms each step? These designs do not settle payment timing, policy terms or legal review. Design approved for Phase 2; review the coded demo before backend work.
 
 **Try these branches on either layout:**
 
@@ -112,7 +112,7 @@ At each review, record the named Figma version, frame IDs, decision, next change
 | 02-01 to 02-04 / 1A.5 / Comparison | Version 2435492623423400777 added an editable van, desktop hover, brief movement on selection and a reversible photo choice. Played both sizes through sample completion and tested the mobile no-photo branch. | Previous desktop retained for comparison. |
 | 02-01 / 1A.6 / Approved direction | Version 2435492807568912454. [Desktop explorer](https://www.figma.com/design/YgcldRBsBcr6pXf1ZKPQrL?node-id=29-126) and mobile grid with locked [Home tech](https://www.figma.com/design/YgcldRBsBcr6pXf1ZKPQrL?node-id=32-3385) preview. Phone repair is the only active example (UI1). | Use as the visual reference. |
 | 02-02 to 02-05 / 1A.7 / Approved direction | Checked the Figma interaction graph from both homepages: all 36 booking frames reachable. Inspected representative renders and checked text bounds. These are design checks, not backend or browser test results. | Priced estimates now lead to account access. |
-| 04–08 / 1B.1 / In review | Connected the customer, owner and technician designs using the approved components. Added direct entries and role-specific exception paths. | Review the linked visit before UI implementation. |
+| 04–08 / 1B.1 / Approved | Connected the customer, owner and technician designs using the approved components. Added direct entries and role-specific exception paths. | Phase 2 frontend approved. |
 
 ## Service icon license
 
