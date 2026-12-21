@@ -4,13 +4,15 @@
 
 ## Resume here
 
-**In review: 1A.4 — Modern indigo directory** (Figma version 2435491678533102461). Applied to both 02-01 frames only.
+**In review: 1A.5 — Interactive repair walkthrough** (Figma version 2435492623423400777). [Play mobile](https://www.figma.com/proto/YgcldRBsBcr6pXf1ZKPQrL/Mobile-Repair?page-id=0%3A1&node-id=2-8&scaling=contain&content-scaling=fixed&starting-point-node-id=2%3A8) · [Play desktop](https://www.figma.com/proto/YgcldRBsBcr6pXf1ZKPQrL/Mobile-Repair?page-id=0%3A1&node-id=2-7&scaling=contain&content-scaling=fixed&starting-point-node-id=2%3A7).
+
+Try the phone icon or estimate dock → sample Queens coverage → phone and damage → estimate → sample request → back to services. Try removing the photo on a second run. This uses fixed examples, not real inputs, uploads, bookings or payments. The linked forms remain light wireframes. The [motion and alternate states](https://www.figma.com/design/YgcldRBsBcr6pXf1ZKPQrL?node-id=24-62) sit next to Section 02.
 
 1. Open the existing 02-01 [mobile](https://www.figma.com/design/YgcldRBsBcr6pXf1ZKPQrL?node-id=2-8) and [desktop](https://www.figma.com/design/YgcldRBsBcr6pXf1ZKPQrL?node-id=2-7) frames. GitHub holds these notes and links; the editable designs live in Figma.
 2. Review the indigo background with soft blue, violet and teal gradients. The four-column grid keeps all 11 icons, with a mint highlight for phone repair and a translucent dock with a mint estimate button.
 3. Review both sizes together before extending the style to coverage, damage photos and estimates. Phone repair must still be the only available service. Stay in Figma until design approval; no app code has been started.
 
-**Current checkpoint:** 1A — [wireframe review](https://www.figma.com/design/YgcldRBsBcr6pXf1ZKPQrL?node-id=2-6). The live 02-01 frames now use an app grid. The earlier card layout is preserved in Figma version **1A.1 — Directory to estimate** (2435467909651654138). Editable static frames, not yet a clickable prototype. MendMile, locations, prices and photos are placeholders.
+**Current checkpoint:** 1A — [wireframe review](https://www.figma.com/design/YgcldRBsBcr6pXf1ZKPQrL?node-id=2-6). The live 02-01 frames now use an app grid. The earlier card layout is preserved in Figma version **1A.1 — Directory to estimate** (2435467909651654138). The sample path is clickable; secondary menus, model selection and staff workflows are not yet connected. MendMile, locations, prices and photos are placeholders.
 
 **Next review:** Does the new 02-01 layout make phone repair easy to find at both sizes? After feedback, carry the chosen style into 02-02 through 02-04 and review the estimate flow.
 
@@ -28,7 +30,7 @@ The Starter file permits three pages. The ten work areas keep their original IDs
 | 05 — Customer Dashboard | Offer changes, simulated payment, technician ID, progress, handoff, history and claims | Planned |
 | 06 — Owner Dashboard | Request queue, private photo review, quote editor, shared van calendar, assignment and exceptions | Planned |
 | 07 — Technician Dashboard | Assigned stop, access notes, photos, parts, status, witnessed checks and escalation | Planned |
-| 08 — Interactive Prototype | Connect the same fictional visit across roles. Include skipped photos, revisions and failed handoff. | Planned |
+| 08 — Interactive Prototype | Customer estimate demo linked from 02. Full cross-role visit, revisions and failed handoff remain planned. | Customer sample in review |
 | 09 — Future Services | Inactive trades from the sketch, reviews concept and expansion notes. No trade-specific booking flows. | Planned |
 
 ## 01 — Draft walkthrough
@@ -63,7 +65,7 @@ At each review, record the named Figma version, frame IDs, decision, next change
 | --- | --- | --- |
 | Design brief | Palette C, directory A, ten-page structure, placeholders and priority for damage photos | Final branding, theme support, imagery, live upload limits and retention, faulty-part duration |
 | 02-01 / 1A.2 / Superseded | Updated both frames in place. Checked rendered layouts and moved the desktop ribbon clear of the Concrete label. [Tabler Icons](https://github.com/tabler/tabler-icons) supply the service symbols; lock badges use Simple Design System. | Keep indigo, remove the decorative ribbons and confetti. |
-| 02-01 / 1A.4 / In review | Visually checked both sizes. Soft coloured lighting, upright headline and translucent dock. | Review before extending to other screens. |
+| 02-01 to 02-04 / 1A.5 / In review | Added an editable van, desktop hover, brief movement on selection and a reversible photo choice. Played both sizes through sample completion and tested the mobile no-photo branch. | Review the motion and illustrated dock before styling the forms. |
 
 ## Service icon license
 
