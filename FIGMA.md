@@ -2,6 +2,14 @@
 
 [Product plan](./PLAN.md) · [Test cases](./TEST-PLAN.md) · [Service rules](./SERVICE.md)
 
+## Resume here
+
+**Latest feedback: make the layout colourful and festive, not just the icons.** This supersedes the earlier minimalist direction. The new styling is noted for the next design pass, not yet applied in Figma.
+
+1. Open the existing 02-01 [mobile](https://www.figma.com/design/YgcldRBsBcr6pXf1ZKPQrL?node-id=2-8) and [desktop](https://www.figma.com/design/YgcldRBsBcr6pXf1ZKPQrL?node-id=2-7) frames. GitHub holds these notes and links; the editable designs live in Figma.
+2. Keep the four-column app grid, all 11 service icons, locked previews and phone repair dock. Try a vibrant background and playful accents around the heading, leaving clear space around the labels and estimate button.
+3. Review both sizes together before extending the style to coverage, damage photos and estimates. Phone repair must still be the only available service. Stay in Figma until design approval; no app code has been started.
+
 **Current checkpoint:** 1A — [wireframe review](https://www.figma.com/design/YgcldRBsBcr6pXf1ZKPQrL?node-id=2-6). The live 02-01 frames now use an app grid. The earlier card layout is preserved in Figma version **1A.1 — Directory to estimate** (2435467909651654138). Editable static frames, not yet a clickable prototype. MendMile, locations, prices and photos are placeholders.
 
 **Next review:** 02-01 to 02-04, mobile and desktop. Can a customer find the only bookable service, describe an unlisted phone, add or skip a damage photo and understand whether the price is an estimate?
@@ -15,7 +23,7 @@ The Starter file permits three pages. The ten work areas keep their original IDs
 | 00 — Cover & Project Overview | Working title, one-van scope and checkpoint | [Draft](https://www.figma.com/design/YgcldRBsBcr6pXf1ZKPQrL?node-id=2-4) |
 | 01 — User Flows | Six-step customer journey through witnessed handoff | [Draft](https://www.figma.com/design/YgcldRBsBcr6pXf1ZKPQrL?node-id=2-5) |
 | 02 — Wireframes | First four screens and five alternate states. Account, schedule, owner queue and technician stop still to design. | [In review](https://www.figma.com/design/YgcldRBsBcr6pXf1ZKPQrL?node-id=2-6) |
-| 03 — Design System | Off-white, charcoal and emerald tokens, type, spacing, focus, form states, service cards, photo tiles and status labels | Planned |
+| 03 — Design System | Festive colour palette, service icons, typography, spacing, focus, form states, photo tiles and status labels | Planned |
 | 04 — Customer Website | Directory, coverage, phone and issue, photos, estimate, request and FAQs | Planned |
 | 05 — Customer Dashboard | Offer changes, simulated payment, technician ID, progress, handoff, history and claims | Planned |
 | 06 — Owner Dashboard | Request queue, private photo review, quote editor, shared van calendar, assignment and exceptions | Planned |
