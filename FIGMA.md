@@ -4,9 +4,22 @@
 
 ## Resume here
 
-**In review: 1A.7 — Consistent desktop and mobile repair requests** (Figma version 2435537729710901101). [Play desktop](https://www.figma.com/proto/YgcldRBsBcr6pXf1ZKPQrL/Mobile-Repair?page-id=0%3A1&node-id=29-127&scaling=contain&content-scaling=fixed&starting-point-node-id=29%3A127) · [Play mobile](https://www.figma.com/proto/YgcldRBsBcr6pXf1ZKPQrL/Mobile-Repair?page-id=0%3A1&node-id=2-8&scaling=contain&content-scaling=fixed&starting-point-node-id=2%3A8) · [Compare previous desktop](https://www.figma.com/proto/YgcldRBsBcr6pXf1ZKPQrL/Mobile-Repair?page-id=0%3A1&node-id=2-7&scaling=contain&content-scaling=fixed&starting-point-node-id=2%3A7).
+**In review: 1B.1 — Accounts, visits and staff dashboards** (Figma version 2435539619500948387). [Customer · desktop](https://www.figma.com/proto/YgcldRBsBcr6pXf1ZKPQrL/Mobile-Repair?page-id=0%3A1&node-id=50-9207&scaling=contain&content-scaling=fixed&starting-point-node-id=50%3A9207) · [Customer · mobile](https://www.figma.com/proto/YgcldRBsBcr6pXf1ZKPQrL/Mobile-Repair?page-id=0%3A1&node-id=50-9209&scaling=contain&content-scaling=fixed&starting-point-node-id=50%3A9209) · [Owner · desktop](https://www.figma.com/proto/YgcldRBsBcr6pXf1ZKPQrL/Mobile-Repair?page-id=0%3A1&node-id=43-3347&scaling=contain&content-scaling=fixed&starting-point-node-id=43%3A3347) · [Technician · mobile](https://www.figma.com/proto/YgcldRBsBcr6pXf1ZKPQrL/Mobile-Repair?page-id=0%3A1&node-id=43-3359&scaling=contain&content-scaling=fixed&starting-point-node-id=43%3A3359).
 
-The approved 1A.6 directory is the visual reference. Choose **Phone repair → Continue to phone details → See estimate → Try a sample request → Back to services**. The comparison desktop is an older design, not the implementation target. MendMile, addresses, prices, photos and device details are examples. No real uploads, bookings, messages or charges.
+**From the beginning:** [Desktop homepage](https://www.figma.com/proto/YgcldRBsBcr6pXf1ZKPQrL/Mobile-Repair?page-id=0%3A1&node-id=29-127&scaling=contain&content-scaling=fixed&starting-point-node-id=29%3A127) · [Mobile homepage](https://www.figma.com/proto/YgcldRBsBcr6pXf1ZKPQrL/Mobile-Repair?page-id=0%3A1&node-id=2-8&scaling=contain&content-scaling=fixed&starting-point-node-id=2%3A8). Choose **Phone repair → Continue to phone details → See estimate → Continue to request**. For the returning-customer path, choose **My account**.
+
+The prototype uses fictional data and fixed snapshots. “Demo” links jump between roles or outcomes for review, not authentication or real status changes. The owner and technician use a preset example with a photo; the prototype does not transfer choices across roles. No live card fields, emails, location tracking, uploads, inventory changes or bookings.
+
+### One visit to try — #MM-1042
+
+1. **Customer:** Open the sample sign-in link. Choose Tuesday, Feb 9, 12–4 PM ET. Try adding or removing the private parking note before sending the request. A preference is not a reservation.
+2. **Owner:** Select “Demo: review as owner.” Review the private attachment, choose the compatible S14-B screen and assign Alex Rivera. Hold Van 01, Alex and the last available unit for Wednesday, 9–11 AM ET. Inspect [stock movements](https://www.figma.com/design/YgcldRBsBcr6pXf1ZKPQrL/Mobile-Repair?node-id=43-3353).
+3. **Customer:** Preview the offer. Compare $129 before tax with $139 before tax plus $12.34 sample tax. Review the revised time and terms, explicitly accept and simulate checkout. [Checking payment](https://www.figma.com/design/YgcldRBsBcr6pXf1ZKPQrL/Mobile-Repair?node-id=43-3314) is not a booking. Try a decline, expiry or late payment separately.
+4. **Dispatch:** Only follow the paid scenario after simulated verification. Compare [blocked dispatch](https://www.figma.com/design/YgcldRBsBcr6pXf1ZKPQrL/Mobile-Repair?node-id=50-7745) and [verified departure](https://www.figma.com/design/YgcldRBsBcr6pXf1ZKPQrL/Mobile-Repair?node-id=43-3355). From the confirmed visit, try tracking or switch to the technician walkthrough.
+5. **Technician:** Check the assigned stop, record intake, verify unit 084 and record installation. Test fit, display and touch with the customer. Each check can pass, fail or be unavailable. Return the device even when checks fail.
+6. **Customer and technician:** Record the customer’s response separately from the technician witness action. Open the [service record](https://www.figma.com/design/YgcldRBsBcr6pXf1ZKPQrL/Mobile-Repair?node-id=43-3339), then try a suspected part defect. The [payment receipt](https://www.figma.com/design/YgcldRBsBcr6pXf1ZKPQrL/Mobile-Repair?node-id=43-3345) also remains accessible on unresolved visits.
+
+**Next review:** Are price and time changes clear? Can the owner tell why departure is blocked? Do the checks make it obvious who confirms each step? These designs do not settle payment timing, policy terms or legal review. Stay in Figma until approval.
 
 **Try these branches on either layout:**
 
@@ -14,7 +27,7 @@ The approved 1A.6 directory is the visual reference. Choose **Phone repair → C
 - **Photos:** Remove → Add a sample photo → Try a failed upload. Retry shows simulated progress and a close-up. Skip instead and check that the estimate says “No photo attached.” Neither camera nor file access is used.
 - **Unlisted phone:** My phone isn’t listed → Review phone details → Request manual review. Check that no sample price is offered for an unknown model.
 
-**Next review:** Compare the booking screens at both sizes. Is it clear when a photo is optional and that a request is not a confirmed appointment? Account access, preferred times, parking notes, FAQs and the staff workflows are still to design. Stay in Figma until design approval.
+**Design checks:** Inspected representative renders and checked the Figma navigation graph, text bounds and frame placement. All 105 new screens are reachable from the request and account entry points. Traced the main role transitions and example failure paths. This does not validate browsers, access controls, stock transactions or payment processing. See [planned cases](./TEST-PLAN.md) B1, S1–S2, A1, P1–P5, H1–H3 and I1–I4; no backend implementation started.
 
 ## Shared design rules
 
@@ -25,7 +38,7 @@ The approved 1A.6 directory is the visual reference. Choose **Phone repair → C
 
 ## Section index
 
-The Starter file permits three pages. The ten work areas keep their original IDs as sections: Plan & wireframes (00–02), Design & screens (03–07), Prototype & future (08–09). Planned sections are empty until their design pass.
+The linked flow stays on page 01 so Figma can navigate between roles without switching pages. Page 02 contains the shared components and clickable section indexes. Page 03 remains reserved for prototype and expansion notes.
 
 | Page | Planned work | Status / Figma link |
 | --- | --- | --- |
@@ -33,20 +46,26 @@ The Starter file permits three pages. The ten work areas keep their original IDs
 | 01 — User Flows | Six-step customer journey through witnessed handoff | [Draft](https://www.figma.com/design/YgcldRBsBcr6pXf1ZKPQrL?node-id=2-5) |
 | 02 — Wireframes | Directory and 18 booking states per size, including exceptions and sample confirmations. | [Main frames](https://www.figma.com/design/YgcldRBsBcr6pXf1ZKPQrL?node-id=2-6) · [Recovery paths](https://www.figma.com/design/YgcldRBsBcr6pXf1ZKPQrL?node-id=39-1119) |
 | 03 — Design System | Shared colour roles, navigation, buttons, progress and artwork. Focus and other input states still to design. | [Foundations](https://www.figma.com/design/YgcldRBsBcr6pXf1ZKPQrL?node-id=2-16) · [Progress](https://www.figma.com/design/YgcldRBsBcr6pXf1ZKPQrL?node-id=39-563) |
-| 04 — Customer Website | Booking walkthrough lives in 02 to preserve existing prototype links. Account, scheduling and FAQs pending. | In review |
-| 05 — Customer Dashboard | Offer changes, simulated payment, technician ID, progress, handoff, history and claims | Planned |
-| 06 — Owner Dashboard | Request queue, private photo review, quote editor, shared van calendar, assignment, stock counts, reservations, low-stock alerts and movement history | Planned |
-| 07 — Technician Dashboard | Assigned stop, access notes, photos, reserved parts, installation and returns, status, witnessed checks and escalation | Planned |
-| 08 — Interactive Prototype | Customer estimate demo linked from 02. Full cross-role visit, revisions and failed handoff remain planned. | Customer sample in review |
+| 04 — Customer Website | Email access, recovery, FAQs, appointment preferences, access notes and request review | [In review](https://www.figma.com/design/YgcldRBsBcr6pXf1ZKPQrL/Mobile-Repair?node-id=43-3283) |
+| 05 — Customer Dashboard | 37 customer states per size across 04–05, including changes, checkout, tracking, testing, receipts and claims | [Offer and payment](https://www.figma.com/design/YgcldRBsBcr6pXf1ZKPQrL/Mobile-Repair?node-id=43-3302) · [Visit and receipt](https://www.figma.com/design/YgcldRBsBcr6pXf1ZKPQrL/Mobile-Repair?node-id=43-3327) |
+| 06 — Owner Dashboard | 14 desktop views: queue, quote, calendar, assignment, inventory, refunds and dispatch holds | [In review](https://www.figma.com/design/YgcldRBsBcr6pXf1ZKPQrL/Mobile-Repair?node-id=43-3346) |
+| 07 — Technician Dashboard | 17 mobile states: assigned stops, intake, parts, installation, returns and witnessed checks | [In review](https://www.figma.com/design/YgcldRBsBcr6pXf1ZKPQrL/Mobile-Repair?node-id=43-3358) |
+| 08 — Interactive Prototype | Connected sample visit; role switches are walkthrough controls only | In review |
 | 09 — Future Services | [Home technology](./PLAN.md#home-technology--future-service) and other inactive categories. No trade-specific bookings. | Directory previews in 02; separate section planned |
 
 For 06 and 07, use the [inventory workflow](./PLAN.md#inventory-tracking) and [proposed cases I1–I4](./TEST-PLAN.md#van-inventory--proposed-launch-cases). Show what happens when the last compatible screen is reserved, released, installed or returned as faulty.
 
-## 01 — Draft walkthrough
+## 01 — Exception review
 
-Use a fictional Queens visit for a cracked screen. The customer picks phone repair and an example address, then identifies the phone and issue. They can add a sample photo or continue without one. If the model is missing, preserve their description for manual review. A priced repair shows an estimate, not a confirmed booking.
-
-The customer requests Tuesday afternoon and adds an optional parking note. The owner reviews the attached image if present and proposes Wednesday with an explanation for any price change. The customer sees both changes before the mock checkout. After confirmation they see who is coming and the current status. At return, the customer checks the screen with the technician present. A dead touch zone routes back to resolution, not completion.
+| Scenario | Entry | What to check |
+| --- | --- | --- |
+| Offer expired | [Expired offer](https://www.figma.com/design/YgcldRBsBcr6pXf1ZKPQrL/Mobile-Repair?node-id=43-3317) | No checkout against the old hold. |
+| Different time | [Alternative window](https://www.figma.com/design/YgcldRBsBcr6pXf1ZKPQrL/Mobile-Repair?node-id=50-7744) | Thursday remains a request, not a booking. |
+| Late payment | [Payment review](https://www.figma.com/design/YgcldRBsBcr6pXf1ZKPQrL/Mobile-Repair?node-id=50-7742) | No repeat payment or automatic dispatch. |
+| Cancellation | [Cancel visit](https://www.figma.com/design/YgcldRBsBcr6pXf1ZKPQrL/Mobile-Repair?node-id=43-3322) · [Refund review](https://www.figma.com/design/YgcldRBsBcr6pXf1ZKPQrL/Mobile-Repair?node-id=43-3357) | Distinguish a pending refund from a settled refund. |
+| Unused part | [Return options](https://www.figma.com/design/YgcldRBsBcr6pXf1ZKPQrL/Mobile-Repair?node-id=43-3373) | Sealed and suspect units have different available counts. |
+| Failed check | [Touch test](https://www.figma.com/design/YgcldRBsBcr6pXf1ZKPQrL/Mobile-Repair?node-id=43-3367) · [Unable to test](https://www.figma.com/design/YgcldRBsBcr6pXf1ZKPQrL/Mobile-Repair?node-id=50-7740) | Return the device, keep the job open and preserve the payment receipt. |
+| Later issue | [Part report](https://www.figma.com/design/YgcldRBsBcr6pXf1ZKPQrL/Mobile-Repair?node-id=43-3341) · [Owner resolution](https://www.figma.com/design/YgcldRBsBcr6pXf1ZKPQrL/Mobile-Repair?node-id=43-3356) | Do not reject a later fault because the device passed at return. |
 
 ## 02 — Booking review
 
@@ -69,7 +88,7 @@ The customer requests Tuesday afternoon and adds an optional parking note. The o
 | Estimate without photo | [Desktop](https://www.figma.com/design/YgcldRBsBcr6pXf1ZKPQrL?node-id=32-4036) | [Mobile](https://www.figma.com/design/YgcldRBsBcr6pXf1ZKPQrL?node-id=25-564) |
 | Estimate with close-up | [Desktop](https://www.figma.com/design/YgcldRBsBcr6pXf1ZKPQrL?node-id=40-1929) | [Mobile](https://www.figma.com/design/YgcldRBsBcr6pXf1ZKPQrL?node-id=40-1933) |
 | Manual quote | [Desktop](https://www.figma.com/design/YgcldRBsBcr6pXf1ZKPQrL?node-id=39-1125) | [Mobile](https://www.figma.com/design/YgcldRBsBcr6pXf1ZKPQrL?node-id=6-155) |
-| Sample request sent | [Desktop](https://www.figma.com/design/YgcldRBsBcr6pXf1ZKPQrL?node-id=32-3880) | [Mobile](https://www.figma.com/design/YgcldRBsBcr6pXf1ZKPQrL?node-id=25-436) |
+| Previous short confirmation (1A.7 only) | [Desktop](https://www.figma.com/design/YgcldRBsBcr6pXf1ZKPQrL?node-id=32-3880) | [Mobile](https://www.figma.com/design/YgcldRBsBcr6pXf1ZKPQrL?node-id=25-436) |
 | Sample review requested | [Desktop](https://www.figma.com/design/YgcldRBsBcr6pXf1ZKPQrL?node-id=39-1126) | [Mobile](https://www.figma.com/design/YgcldRBsBcr6pXf1ZKPQrL?node-id=39-1129) |
 
 | Frame ID | Screen | Include in review | Behavior reference |
@@ -92,7 +111,8 @@ At each review, record the named Figma version, frame IDs, decision, next change
 | 02-01 / 1A.2 / Superseded | Updated both frames in place. Checked rendered layouts and moved the desktop ribbon clear of the Concrete label. [Tabler Icons](https://github.com/tabler/tabler-icons) supply the service symbols; lock badges use Simple Design System. | Keep indigo, remove the decorative ribbons and confetti. |
 | 02-01 to 02-04 / 1A.5 / Comparison | Version 2435492623423400777 added an editable van, desktop hover, brief movement on selection and a reversible photo choice. Played both sizes through sample completion and tested the mobile no-photo branch. | Previous desktop retained for comparison. |
 | 02-01 / 1A.6 / Approved direction | Version 2435492807568912454. [Desktop explorer](https://www.figma.com/design/YgcldRBsBcr6pXf1ZKPQrL?node-id=29-126) and mobile grid with locked [Home tech](https://www.figma.com/design/YgcldRBsBcr6pXf1ZKPQrL?node-id=32-3385) preview. Phone repair is the only active example (UI1). | Use as the visual reference. |
-| 02-02 to 02-05 / 1A.7 / In review | Checked the Figma interaction graph from both homepages: all 36 booking frames reachable. Inspected representative renders and checked text bounds. These are design checks, not backend or browser test results. | Review photo recovery, manual quotes and confirmation (UI2, UI3, B1–B3). |
+| 02-02 to 02-05 / 1A.7 / Approved direction | Checked the Figma interaction graph from both homepages: all 36 booking frames reachable. Inspected representative renders and checked text bounds. These are design checks, not backend or browser test results. | Priced estimates now lead to account access. |
+| 04–08 / 1B.1 / In review | Connected the customer, owner and technician designs using the approved components. Added direct entries and role-specific exception paths. | Review the linked visit before UI implementation. |
 
 ## Service icon license
 
