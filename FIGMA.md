@@ -2,17 +2,19 @@
 
 [Product plan](./PLAN.md) · [Test cases](./TEST-PLAN.md) · [Service rules](./SERVICE.md)
 
-**Current checkpoint:** 1A — flows and rough layouts. **Figma file:** not linked. This is the working index, not a claim that any Figma frames exist.
+**Current checkpoint:** 1A — [first wireframe review](https://www.figma.com/design/YgcldRBsBcr6pXf1ZKPQrL?node-id=2-6). Saved version **1A.1 — Directory to estimate** (2435467909651654138). Editable static frames, not yet a clickable prototype. MendMile, locations, prices and photos are placeholders.
 
 **Next review:** 02-01 to 02-04, mobile and desktop. Can a customer find the only bookable service, describe an unlisted phone, add or skip a damage photo and understand whether the price is an estimate?
 
-## Page index
+## Section index
+
+The Starter file permits three pages. The ten work areas keep their original IDs as sections: Plan & wireframes (00–02), Design & screens (03–07), Prototype & future (08–09). Planned sections are empty until their design pass.
 
 | Page | Planned work | Status / Figma link |
 | --- | --- | --- |
-| 00 — Cover & Project Overview | Working title, one-van scope, current checkpoint, review links and demo disclaimer | Planned |
-| 01 — User Flows | Customer request → owner quote → approval and payment → assigned visit → witnessed handoff; branch for failed checks | Draft below |
-| 02 — Wireframes | First review frames below, then account, schedule, owner queue and technician stop | Next |
+| 00 — Cover & Project Overview | Working title, one-van scope and checkpoint | [Draft](https://www.figma.com/design/YgcldRBsBcr6pXf1ZKPQrL?node-id=2-4) |
+| 01 — User Flows | Six-step customer journey through witnessed handoff | [Draft](https://www.figma.com/design/YgcldRBsBcr6pXf1ZKPQrL?node-id=2-5) |
+| 02 — Wireframes | First four screens and five alternate states. Account, schedule, owner queue and technician stop still to design. | [In review](https://www.figma.com/design/YgcldRBsBcr6pXf1ZKPQrL?node-id=2-6) |
 | 03 — Design System | Off-white, charcoal and emerald tokens, type, spacing, focus, form states, service cards, photo tiles and status labels | Planned |
 | 04 — Customer Website | Directory, coverage, phone and issue, photos, estimate, request and FAQs | Planned |
 | 05 — Customer Dashboard | Offer changes, simulated payment, technician ID, progress, handoff, history and claims | Planned |
@@ -28,6 +30,13 @@ Use a fictional Queens visit for a cracked screen. The customer picks phone repa
 The customer requests Tuesday afternoon and adds an optional parking note. The owner reviews the attached image if present and proposes Wednesday with an explanation for any price change. The customer sees both changes before the mock checkout. After confirmation they see who is coming and the current status. At return, the customer checks the screen with the technician present. A dead touch zone routes back to resolution, not completion.
 
 ## 02 — First wireframe review
+
+| Screen | Desktop | Mobile | Additional mobile states |
+| --- | --- | --- | --- |
+| Directory | [02-01](https://www.figma.com/design/YgcldRBsBcr6pXf1ZKPQrL?node-id=2-7) | [02-01](https://www.figma.com/design/YgcldRBsBcr6pXf1ZKPQrL?node-id=2-8) | — |
+| Coverage | [02-02](https://www.figma.com/design/YgcldRBsBcr6pXf1ZKPQrL?node-id=2-9) | [02-02](https://www.figma.com/design/YgcldRBsBcr6pXf1ZKPQrL?node-id=2-10) | [Outside area](https://www.figma.com/design/YgcldRBsBcr6pXf1ZKPQrL?node-id=6-99), [route unavailable](https://www.figma.com/design/YgcldRBsBcr6pXf1ZKPQrL?node-id=6-113) |
+| Phone and damage | [02-03](https://www.figma.com/design/YgcldRBsBcr6pXf1ZKPQrL?node-id=2-11) | [02-03](https://www.figma.com/design/YgcldRBsBcr6pXf1ZKPQrL?node-id=2-12) | [Unlisted model](https://www.figma.com/design/YgcldRBsBcr6pXf1ZKPQrL?node-id=6-127), [photo retry or skip](https://www.figma.com/design/YgcldRBsBcr6pXf1ZKPQrL?node-id=6-141) |
+| Estimate | [02-04](https://www.figma.com/design/YgcldRBsBcr6pXf1ZKPQrL?node-id=2-13) | [02-04](https://www.figma.com/design/YgcldRBsBcr6pXf1ZKPQrL?node-id=2-14) | [Manual quote](https://www.figma.com/design/YgcldRBsBcr6pXf1ZKPQrL?node-id=6-155) |
 
 | Frame ID | Screen | Include in review | Behavior reference |
 | --- | --- | --- | --- |
