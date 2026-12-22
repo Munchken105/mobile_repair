@@ -1,6 +1,6 @@
 # MendMile — mobile repair prototype
 
-A React, TypeScript, Vite and Tailwind frontend for one repair van. MendMile is a placeholder. This is an in-memory demo: no real authentication, payment processing, dispatch, file uploads or customer data. Reloading or selecting **Reset demo** discards the sample visit.
+A React, TypeScript, Vite and Tailwind frontend for one repair van. MendMile is a placeholder. This is an in-memory demo: no real authentication, payment processing, dispatch, file uploads or customer data. Reloading or selecting **Reset demo** discards the current sample and earlier summaries.
 
 ## Run locally
 
@@ -39,11 +39,12 @@ See the [module review tracker](CODE-REVIEW.md) for open findings, regression ch
 4. Review the terms as Customer. Try a decline and retry, then check that dispatch remains blocked until the **Demo: payment verified** action.
 5. Open the technician stop. Start the trip, arrive, complete intake and record installation. Fail a check and use Owner resolution to retest, or pass all three. Confirm as the customer, then witness as the technician.
 6. Open the service record or report a part concern. The footer lets you switch perspectives and reset. These shortcuts are for internal review, not production permissions.
+7. After completion or cancellation, select **Start another repair** or **Get an estimate**. Each [demo session](src/mocks/session.ts) runs one independent sample at a time with fresh mock stock. **My account** keeps read-only summaries of earlier samples, not their photos or parking notes. During an active repair, the homepage resumes it instead.
 
 ## Why the tests exist
 
 - `npm test` runs the [workflow tests](tests/demo.test.ts) with Node. They check owner approvals, dispatch, stock, intake, duplicate and stale check results, retest history, both confirmations, and unknown phones or removed photos.
-- `npm run test:browser` runs the [technician](tests/browser/handoff.test.ts) and [owner](tests/browser/owner.test.ts) walkthroughs on temporary local Vite servers. They cover repeated clicks, direct navigation, draft privacy and calendar availability. Use installed Edge on Windows or Chrome elsewhere, or set `BROWSER_CHANNEL` to the installed channel (such as `chrome` or `msedge`).
+- `npm run test:browser` runs the [technician](tests/browser/handoff.test.ts), [owner](tests/browser/owner.test.ts) and [customer](tests/browser/customer.test.ts) walkthroughs on temporary local Vite servers. They cover repeated clicks, direct navigation, draft privacy, calendar availability, rescheduling, repeat visits and late receipts. Use installed Edge on Windows or Chrome elsewhere, or set `BROWSER_CHANNEL` to the installed channel (such as `chrome` or `msedge`).
 
 Track each bug and its intended behavior in the [review log](CODE-REVIEW.md). Extend a related test before adding a new one. These checks exercise the in-memory prototype, not live security or persistence.
 

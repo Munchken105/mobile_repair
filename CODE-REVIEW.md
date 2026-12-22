@@ -1,6 +1,6 @@
 # MendMile module reviews and bug log
 
-**7 fixed · 2 open.** Scope: the single-visit frontend demo. First review: `c6a8a7f`. No backend, persistent records or live payments are covered here.
+**10 fixed · 0 open.** Scope: the in-memory frontend demo, one active sample at a time. First review: `c6a8a7f`. No backend, persistent records or live payments are covered here.
 
 ## Review order
 
@@ -8,13 +8,13 @@
 | --- | --- | --- |
 | [Technician](src/pages/technician) and [workflow](src/mocks/demo.ts) | CR-01–03 and CR-09 verified | Keep the intake → retest → witness path working across roles. |
 | [Owner](src/pages/owner) | CR-04–06 verified | Keep van availability and stock consistent when rescheduling. |
-| [Customer](src/pages/customer) | CR-07 open, next | Try both starting windows. Then review payment exceptions, photo removal and account recovery. |
-| [App shell](src/App.tsx) and [navigation](src/navigation.ts) | CR-08 open | Check Back, refresh and invalid links at role boundaries. |
+| [Customer](src/pages/customer) | CR-07 and CR-10 verified | Preserve chosen preferences, receipt context and photo selection through recovery. |
+| [App shell](src/App.tsx) and [navigation](src/navigation.ts) | CR-08 verified | Check Back, refresh and invalid links at role boundaries. |
 | [Shared components](src/components), [home](src/pages/Home.tsx), [catalog](src/data) and [styles](src/styles) | Responsive and inactive-service smoke checks passed | Check full keyboard navigation and selection announcements. Keep booking eligibility independent of catalog sort order. |
 
 ## Fixed and verified
 
-The [workflow tests](tests/demo.test.ts) check state changes. The [technician](tests/browser/handoff.test.ts) and [owner](tests/browser/owner.test.ts) walkthroughs check what users can see and do through real clicks and direct links. Regression commits: `53dc6f9`, `83c19d5` and `bfceb64`. Each failed for the recorded reason before the fix.
+The [workflow tests](tests/demo.test.ts) check state changes. The [technician](tests/browser/handoff.test.ts), [owner](tests/browser/owner.test.ts) and [customer](tests/browser/customer.test.ts) walkthroughs check what users can see and do through clicks and direct links. Regression commits: `53dc6f9`, `83c19d5`, `bfceb64` and `d4840be`. Each failed for the recorded reason before the fix.
 
 | ID · priority | Reproduction and intended result | What the test protects | Fix |
 | --- | --- | --- | --- |
@@ -25,18 +25,15 @@ The [workflow tests](tests/demo.test.ts) check state changes. The [technician](t
 | CR-04 · High · Owner review bypass | Open Calendar immediately after submitting. Only quote approval followed by assignment may enable sending the offer. Start review again on a changed request. | Stops a direct action or reused approval from reserving the last display. The browser also verifies the proposed route is not a hold. | `32a9c7d` |
 | CR-05 · Medium · Draft exposure | Add a parking note and open Needs a quote → #job. Hide the address, photo and note until the customer submits. | The same walkthrough checks visibility before and after submission, protecting both privacy and legitimate owner access. | `5b25c9d` |
 | CR-06 · Medium · Stale van blocks | Cancel a booked visit, expire an offer or receive late payment. Release the visit and both travel blocks, preserving #1044. | One browser case with three inputs checks that the [van schedule](src/mocks/vanSchedule.ts) frees only the affected time. | `e8d9d0f` |
+| CR-07 · Medium · Repeated unavailable time | Try each starting window. Reject a missing, unknown or unchanged replacement. Preserve the offer on Back; release it once on valid submission. | One parameterized workflow check protects inventory; the browser checks that selecting a time does not submit it. | `c46a9cd` |
+| CR-08 · Low · Repeat estimates | Get an estimate after completion. Keep the previous record accessible without overwriting the next draft. An active booking should resume instead. | One customer walkthrough checks both destinations and verifies browsing history leaves draft edits intact. | `ec2762e` |
+| CR-10 · Medium · Late receipt missing booking status | View the receipt after payment arrives too late. Explicitly show review required, no booked visit and no need to pay again. | Extended the late-payment branch of CR-06 rather than duplicating checkout. A receipt must not read like a confirmed visit. | `4d938fa` |
 
-Verification: eight workflow tests, three browser tests, formatting, lint and build passed. Checked owner direct links and proposed versus held routes at 390 and 1440 px. The previous technician pass also verified double-clicks, a mobile double-tap, and retained failure history through claim review.
+Verification: nine workflow tests, five browser tests, lint and build passed. At 320, 390 and 1440 px, checked cancellation → repeat repair, failed photo upload → retry → removal, sample recovery and Thursday → Tuesday rescheduling. Also checked decline → retry → late payment at 390 and 1440 px. Earlier checks covered owner direct links, proposed versus held routes, repeated technician clicks and failure history through claim review.
 
 ## Open bugs and planned regression checks
 
-### Medium — screens disagree with the job
-
-7. **CR-07 · Rescheduling repeats an unavailable time.** Request Thursday, receive an offer saying Thursday is unavailable, then request another time. Both [Checkout](src/pages/customer/Checkout.tsx) and the [workflow](src/mocks/demo.ts) force Thursday and release the hold. Validate a different selected window before release. Test both original windows and ensure backing out keeps the existing hold.
-
-### Low — single-visit demo navigation
-
-8. **CR-08 · Get an estimate opens a completed visit.** From Service history, choose All services → Get an estimate. [App](src/App.tsx) sends every non-draft visit to the account. Label the action for the actual destination or offer an explicit new sample after completion. Verify that starting a new visit never silently discards an active one.
+None currently tracked. Next review: shared controls, keyboard navigation and responsive layouts. Keep maintainability work separate from reproduced bugs.
 
 ## Maintainability notes
 
