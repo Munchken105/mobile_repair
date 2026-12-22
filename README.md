@@ -35,15 +35,15 @@ See the [module review tracker](CODE-REVIEW.md) for open findings, regression ch
 
 1. Select Phone repair. Use the Queens address and iPhone 14 screen example for a priced visit. Alternate devices demonstrate manual review. Try removing, replacing or skipping the sample photo.
 2. Continue through sample sign-in, choose Tuesday, optionally add the preset parking note and send the request.
-3. Switch to Owner, open #1042, review the changed price, assign Alex and hold the Wednesday offer. Inspect the inventory before and after accepting the offer.
+3. Switch to Owner, open #1042, approve the revised quote and assign Alex. The Wednesday route is proposed until you select **Hold & send sample offer**. Inspect the inventory before and after accepting the offer.
 4. Review the terms as Customer. Try a decline and retry, then check that dispatch remains blocked until the **Demo: payment verified** action.
 5. Open the technician stop. Start the trip, arrive, complete intake and record installation. Fail a check and use Owner resolution to retest, or pass all three. Confirm as the customer, then witness as the technician.
 6. Open the service record or report a part concern. The footer lets you switch perspectives and reset. These shortcuts are for internal review, not production permissions.
 
 ## Why the tests exist
 
-- `npm test` runs the [workflow tests](tests/demo.test.ts) with Node. They check dispatch, stock, intake, duplicate and stale check results, retest history, both confirmations, and unknown phones or removed photos.
-- `npm run test:browser` runs one [technician walkthrough](tests/browser/handoff.test.ts) against a temporary local Vite server. Use installed Edge on Windows or Chrome elsewhere, or set `BROWSER_CHANNEL` to the installed channel (such as `chrome` or `msedge`). The browser is needed because a second click can hit a different button after the screen changes.
+- `npm test` runs the [workflow tests](tests/demo.test.ts) with Node. They check owner approvals, dispatch, stock, intake, duplicate and stale check results, retest history, both confirmations, and unknown phones or removed photos.
+- `npm run test:browser` runs the [technician](tests/browser/handoff.test.ts) and [owner](tests/browser/owner.test.ts) walkthroughs on temporary local Vite servers. They cover repeated clicks, direct navigation, draft privacy and calendar availability. Use installed Edge on Windows or Chrome elsewhere, or set `BROWSER_CHANNEL` to the installed channel (such as `chrome` or `msedge`).
 
 Track each bug and its intended behavior in the [review log](CODE-REVIEW.md). Extend a related test before adding a new one. These checks exercise the in-memory prototype, not live security or persistence.
 

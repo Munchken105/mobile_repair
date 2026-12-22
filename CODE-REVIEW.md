@@ -1,39 +1,37 @@
 # MendMile module reviews and bug log
 
-**4 fixed · 5 open.** Scope: the single-visit frontend demo. First review: `c6a8a7f`. No backend, persistent records or live payments are covered here.
+**7 fixed · 2 open.** Scope: the single-visit frontend demo. First review: `c6a8a7f`. No backend, persistent records or live payments are covered here.
 
 ## Review order
 
 | Module | Status | Next check |
 | --- | --- | --- |
 | [Technician](src/pages/technician) and [workflow](src/mocks/demo.ts) | CR-01–03 and CR-09 verified | Keep the intake → retest → witness path working across roles. |
-| [Owner](src/pages/owner) | CR-04–06 open, next | Verify approval and assignment before reserving stock. Check the queue and calendar against the job. |
-| [Customer](src/pages/customer) | CR-07 open | Try both starting windows. Then review payment exceptions, photo removal and account recovery. |
+| [Owner](src/pages/owner) | CR-04–06 verified | Keep van availability and stock consistent when rescheduling. |
+| [Customer](src/pages/customer) | CR-07 open, next | Try both starting windows. Then review payment exceptions, photo removal and account recovery. |
 | [App shell](src/App.tsx) and [navigation](src/navigation.ts) | CR-08 open | Check Back, refresh and invalid links at role boundaries. |
 | [Shared components](src/components), [home](src/pages/Home.tsx), [catalog](src/data) and [styles](src/styles) | Responsive and inactive-service smoke checks passed | Check full keyboard navigation and selection announcements. Keep booking eligibility independent of catalog sort order. |
 
 ## Fixed and verified
 
-The [workflow tests](tests/demo.test.ts) check state changes. One [browser walkthrough](tests/browser/handoff.test.ts) checks what a real click or direct link can do that a replayed action cannot. Regression commits: `53dc6f9` and `83c19d5`. Each failed for the recorded reason before the fix.
+The [workflow tests](tests/demo.test.ts) check state changes. The [technician](tests/browser/handoff.test.ts) and [owner](tests/browser/owner.test.ts) walkthroughs check what users can see and do through real clicks and direct links. Regression commits: `53dc6f9`, `83c19d5` and `bfceb64`. Each failed for the recorded reason before the fix.
 
-| ID · high priority | Reproduction and intended result | What the test protects | Fix |
+| ID · priority | Reproduction and intended result | What the test protects | Fix |
 | --- | --- | --- | --- |
-| CR-01 · Skipped check | Double-click **Passed** on check 1. Stop on check 2, not 3. Reject repeated results, including a pass from an earlier attempt. | Prevent a check being certified without a demonstration. Browser covers gestures; workflow covers replay. | `feb5645` |
-| CR-02 · Lost failure | Fail the second check, correct it and retest. Restart at zero and keep the previous result and reason after completion. | Extended the existing retest case to protect [H2](TEST-PLAN.md) and ensure the part is consumed once. | `38c55d2` |
-| CR-03 · Missing intake | After arrival open `#part` directly. Show intake and reject installation until the intake is recorded. | The browser checks the screen; the workflow protects the reserved unit even if navigation is bypassed. | `ce31db7` |
-| CR-09 · Unintended quarantine | Double-click **Record intake and continue**. Stay on part verification instead of applying the second click to **Quarantine damaged unit**. | One extra assertion in the same walkthrough protects stock and prevents an unintended pause. | `feb5645` |
+| CR-01 · High · Skipped check | Double-click **Passed** on check 1. Stop on check 2, not 3. Reject repeated results, including a pass from an earlier attempt. | Prevent a check being certified without a demonstration. Browser covers gestures; workflow covers replay. | `feb5645` |
+| CR-02 · High · Lost failure | Fail the second check, correct it and retest. Restart at zero and keep the previous result and reason after completion. | Extended the existing retest case to protect [H2](TEST-PLAN.md) and ensure the part is consumed once. | `38c55d2` |
+| CR-03 · High · Missing intake | After arrival open `#part` directly. Show intake and reject installation until the intake is recorded. | The browser checks the screen; the workflow protects the reserved unit even if navigation is bypassed. | `ce31db7` |
+| CR-09 · High · Unintended quarantine | Double-click **Record intake and continue**. Stay on part verification instead of applying the second click to **Quarantine damaged unit**. | One extra assertion in the same walkthrough protects stock and prevents an unintended pause. | `feb5645` |
+| CR-04 · High · Owner review bypass | Open Calendar immediately after submitting. Only quote approval followed by assignment may enable sending the offer. Start review again on a changed request. | Stops a direct action or reused approval from reserving the last display. The browser also verifies the proposed route is not a hold. | `32a9c7d` |
+| CR-05 · Medium · Draft exposure | Add a parking note and open Needs a quote → #job. Hide the address, photo and note until the customer submits. | The same walkthrough checks visibility before and after submission, protecting both privacy and legitimate owner access. | `5b25c9d` |
+| CR-06 · Medium · Stale van blocks | Cancel a booked visit, expire an offer or receive late payment. Release the visit and both travel blocks, preserving #1044. | One browser case with three inputs checks that the [van schedule](src/mocks/vanSchedule.ts) frees only the affected time. | `e8d9d0f` |
 
-Verification: seven workflow tests, one browser test, lint and build passed. Also replayed arrival and installation double-clicks, a mobile double-tap, and the retest → customer confirmation → witness → claim flow at 390 and 1440 px. The original failure was visible to the customer and to the owner during claim review.
+Verification: eight workflow tests, three browser tests, formatting, lint and build passed. Checked owner direct links and proposed versus held routes at 390 and 1440 px. The previous technician pass also verified double-clicks, a mobile double-tap, and retained failure history through claim review.
 
 ## Open bugs and planned regression checks
 
-### High — a step can be recorded incorrectly or skipped
-4. **CR-04 · Calendar bypasses owner review.** Submit a priced request, open Owner → [Calendar](src/pages/owner/Calendar.tsx) directly and send the offer. The customer receives the changed price and a screen is reserved without reviewing it or [assigning Alex](src/pages/owner/Assignment.tsx). Require explicit approval of the current quote and assignment before holding stock, whether from Calendar or the guided flow. Check that a skipped step leaves the request and stock unchanged.
-
 ### Medium — screens disagree with the job
 
-5. **CR-05 · An unsubmitted draft appears as a request.** Add the parking note without submitting. In the [owner queue](src/pages/owner/RequestQueue.tsx), select **Needs a quote · 0**. [Request details](src/pages/owner/RequestDetails.tsx) displays the draft photo and note. Show an empty state both there and on direct `#job` access until submission. This is a sample-data visibility issue, not evidence of a live data leak.
-6. **CR-06 · Released visits still look occupied.** Cancel a confirmed visit before dispatch. [Calendar](src/pages/owner/Calendar.tsx) still lists the visit as “refund” with both travel blocks, although inventory shows the unit is free. Derive occupancy from reservation state. Verify cancellation, expiry and late payment show a free slot without travel blocks; preserve the unrelated visit.
 7. **CR-07 · Rescheduling repeats an unavailable time.** Request Thursday, receive an offer saying Thursday is unavailable, then request another time. Both [Checkout](src/pages/customer/Checkout.tsx) and the [workflow](src/mocks/demo.ts) force Thursday and release the hold. Validate a different selected window before release. Test both original windows and ensure backing out keeps the existing hold.
 
 ### Low — single-visit demo navigation
