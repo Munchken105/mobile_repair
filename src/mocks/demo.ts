@@ -37,6 +37,7 @@ export type Phase =
   | "declined"
   | "manual";
 export interface Job {
+  id: number;
   phase: Phase;
   offerReview: "unreviewed" | "approved" | "assigned";
   photo: "Screen damage" | "Screen close-up" | null;
@@ -52,6 +53,7 @@ export interface Job {
   log: string[];
 }
 export const initial: Job = {
+  id: 1042,
   phase: "draft",
   offerReview: "unreviewed",
   photo: "Screen damage",
@@ -146,7 +148,12 @@ export interface DemoApi {
 function update(j: Job, a: Action): Job {
   if (a.type === "reset") return initial;
   if (a.type === "preview") {
-    let sample: Job = { ...initial, window: windows[0], parking: true };
+    let sample: Job = {
+      ...initial,
+      id: j.id,
+      window: windows[0],
+      parking: true,
+    };
     for (const phase of [
       "requested",
       "offered",
@@ -238,7 +245,7 @@ function update(j: Job, a: Action): Job {
   }
   const move = (part: Job["part"], message: string) => {
     next.part = part;
-    next.log = [...j.log, message + " · #1042 / 084"];
+    next.log = [...j.log, message + ` · #${j.id} / 084`];
   };
   if (p === "offered") move("held", "Reserved with quote 02");
   if (

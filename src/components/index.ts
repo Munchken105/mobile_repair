@@ -7,3 +7,5 @@ export { Scene } from "./Scene";
 export { Photo } from "./Photo";
 export { Title } from "./Title";
 export { HandoffHistory } from "./HandoffHistory";
+export { CompletedRecord } from "./CompletedRecord";
+export { PreviousRepairs } from "./PreviousRepairs";

@@ -21,7 +21,7 @@ export function Dispatch(view: View) {
           ? "Payment verified · Van 01 · Alex Rivera · S14-B reserved."
           : "Requires a confirmed, paid booking with an assigned van and a held part. No manual override."}
       </Note>
-      <Pair title="Job #1042" value={p} />
+      <Pair title={`Job #${j.id}`} value={p} />
       <Pair title="Unit 084" value={j.part} />
       {ready && <Action onClick={nav("tech")}>Demo: technician stops</Action>}
       {customer}

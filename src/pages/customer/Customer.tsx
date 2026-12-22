@@ -10,7 +10,29 @@ import { Visit } from "./Visit";
 import { Checkout } from "./Checkout";
 import type { View } from "../../navigation";
 import { paid } from "../../mocks/demo";
-export function Customer(view: View) {
+import { canStartAnother, type PreviousRepair } from "../../mocks/session";
+import { Action, PreviousRepairs } from "../../components";
+
+export function Customer({
+  previous,
+  start,
+  ...view
+}: View & {
+  previous: PreviousRepair[];
+  start: () => void;
+}) {
+  return (
+    <>
+      <CustomerScreen {...view} showExamples={!previous.length} />
+      {view.page === "account" && canStartAnother(view.job) && (
+        <Action onClick={start}>Start another repair</Action>
+      )}
+      {view.page === "account" && <PreviousRepairs repairs={previous} />}
+    </>
+  );
+}
+
+function CustomerScreen(view: View & { showExamples: boolean }) {
   const { page, job } = view;
   const p = job.phase;
   if (page === "faq") return <Help {...view} />;

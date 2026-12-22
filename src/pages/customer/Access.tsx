@@ -2,7 +2,7 @@ import { customerControls } from "../../components/customerControls";
 import { Action, Item, Note, Title } from "../../components";
 import type { View } from "../../navigation";
 import { priced } from "../../mocks/demo";
-export function Access(view: View) {
+export function Access(view: View & { showExamples: boolean }) {
   const { job: j, page } = view;
   const { nav, preview, details, back } = customerControls(view);
   switch (page) {
@@ -59,13 +59,19 @@ export function Access(view: View) {
         <>
           <Title>My account</Title>
           <p>
-            Jordan Lee · Sample account only. Preview a saved example below or
-            start a repair.
+            Jordan Lee · Sample account only.{" "}
+            {view.showExamples
+              ? "Preview a saved example below or start a repair."
+              : "Continue your new request or review an earlier visit."}
           </p>
           <Action onClick={nav("area")}>Start a repair</Action>
-          <Item title="Open sample offer" onClick={preview("offered")} />
-          <Item title="Confirmed appointment" onClick={preview("booked")} />
-          <Item title="Service history" onClick={preview("complete")} />
+          {view.showExamples && (
+            <>
+              <Item title="Open sample offer" onClick={preview("offered")} />
+              <Item title="Confirmed appointment" onClick={preview("booked")} />
+              <Item title="Service history" onClick={preview("complete")} />
+            </>
+          )}
           <button onClick={nav("faq")}>Common questions</button>
         </>
       );

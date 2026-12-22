@@ -34,7 +34,7 @@ export function Exceptions(view: View) {
         </Note>
       ) : (
         <>
-          <Note warn title={"#1042 · " + p}>
+          <Note warn title={`#${j.id} · ${p}`}>
             {j.reason ||
               "Dispatch blocked. Review the payment record before any action."}
           </Note>

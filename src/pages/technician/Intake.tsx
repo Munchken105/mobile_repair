@@ -28,7 +28,7 @@ export function Intake(view: View) {
         return (
           <>
             <Title>Verify the part</Title>
-            <Note title="Reserved for #1042">
+            <Note title={`Reserved for #${j.id}`}>
               iPhone 14 · S14-B · Lot Q27 · Unit 084 · Bin A-04
             </Note>
             <p>

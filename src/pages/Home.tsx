@@ -2,7 +2,13 @@ import { useState } from "react";
 import { IconLock, IconMapPin } from "@tabler/icons-react";
 import { Action } from "../components";
 import { services } from "../data/services";
-export default function Home({ start }: { start: () => void }) {
+export default function Home({
+  start,
+  resume,
+}: {
+  start: () => void;
+  resume: boolean;
+}) {
   const [idx, select] = useState(0);
   const [name, Icon, top, bottom, desc] = services[idx]!;
   return (
@@ -24,7 +30,9 @@ export default function Home({ start }: { start: () => void }) {
               before we leave.
             </p>
             <div className="flex gap-8 items-center">
-              <Action onClick={start}>Get an estimate</Action>
+              <Action onClick={start}>
+                {resume ? "View current repair" : "Get an estimate"}
+              </Action>
               <button
                 onClick={() =>
                   document.getElementById("services")?.scrollIntoView()
@@ -102,12 +110,22 @@ export default function Home({ start }: { start: () => void }) {
                       ? name + " · Coming soon"
                       : "Phone repair at your door"}
                   </strong>
-                  <small>{idx ? desc : "See a sample price in 3 steps."}</small>
+                  <small>
+                    {idx
+                      ? desc
+                      : resume
+                        ? "Continue your existing request."
+                        : "See a sample price in 3 steps."}
+                  </small>
                 </div>
               </div>
             </div>
             <Action onClick={start}>
-              {idx ? "Get a phone estimate" : "Get an estimate"}
+              {resume
+                ? "View current repair"
+                : idx
+                  ? "Get a phone estimate"
+                  : "Get an estimate"}
             </Action>
           </div>
         </div>
@@ -130,7 +148,9 @@ export default function Home({ start }: { start: () => void }) {
           <div>
             <strong>Queens & Long Island</strong>
             <small>Illustration only. Check your sample address.</small>
-            <button onClick={start}>Check area →</button>
+            <button onClick={start}>
+              {resume ? "View current repair →" : "Check area →"}
+            </button>
           </div>
         </div>
       </section>

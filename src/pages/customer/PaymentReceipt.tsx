@@ -8,7 +8,7 @@ export function PaymentReceipt(view: View) {
     <>
       {back("account", "My account")}
       <Title>Payment receipt</Title>
-      <p>Sample · #MM-1042 · Quote 02</p>
+      <p>Sample · #MM-{view.job.id} · Quote 02</p>
       {p === "late" && (
         <Note warn title="Payment under review · No visit booked">
           Payment arrived after the hold expired. Do not pay again.

@@ -18,7 +18,7 @@ export function RequestDetails(view: View) {
   );
   return (
     <>
-      <Title>Request #1042</Title>
+      <Title>Request #{j.id}</Title>
       {details}
       <Note title="Private attachment">
         Only the owner and assigned technician should see the sample damage

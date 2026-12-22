@@ -4,12 +4,14 @@ export function Header({
   owner,
   tech,
   start,
+  resume,
   go,
 }: {
   home: boolean;
   owner: boolean;
   tech: boolean;
   start: () => void;
+  resume: boolean;
   go: (path: string) => void;
 }) {
   return (
@@ -41,7 +43,7 @@ export function Header({
               </button>
             ))}
             <button className="outlineBtn desktop" onClick={start}>
-              Get an estimate
+              {resume ? "View current repair" : "Get an estimate"}
             </button>
           </>
         ) : (

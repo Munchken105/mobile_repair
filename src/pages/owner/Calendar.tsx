@@ -13,7 +13,9 @@ export function Calendar(view: View) {
       {slot ? (
         <>
           <Item title="8:30–9 AM">Travel to Flushing</Item>
-          <Item title="9–11 AM · Alex Rivera">#1042 · {slot}</Item>
+          <Item title="9–11 AM · Alex Rivera">
+            #{j.id} · {slot}
+          </Item>
           <Item title="11–11:30 AM">Travel buffer</Item>
         </>
       ) : (

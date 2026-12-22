@@ -33,7 +33,7 @@ export function RequestQueue(view: View) {
         </Action>
       ) : (
         <Item
-          title="#1042 · Jordan Lee"
+          title={`#${j.id} · Jordan Lee`}
           onClick={nav(exception ? "exceptions" : "job")}
         >
           {j.model} · {j.problem} · {p}

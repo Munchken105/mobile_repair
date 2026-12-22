@@ -7,11 +7,18 @@ import { Header } from "./components/Header";
 import { Footer } from "./components/Footer";
 import { ProgressRail } from "./components/ProgressRail";
 import { ownerPages, type View } from "./navigation";
-import { demo, initial } from "./mocks/demo";
+import {
+  canStartAnother,
+  initialSession,
+  updateSession,
+} from "./mocks/session";
 const route = () => location.hash.slice(1) || "home";
 export function App() {
   const [page, setPage] = useState(route);
-  const [job, dispatch] = useReducer(demo.update, initial);
+  const [{ job, previous }, dispatch] = useReducer(
+    updateSession,
+    initialSession,
+  );
   const go = (path: string) => {
     location.hash = path;
   };
@@ -36,12 +43,23 @@ export function App() {
     tech = ["tech", "part"].includes(page),
     owner = ownerPages.includes(page);
   const view = { page, job, go, act };
-  const start = () => go(job.phase === "draft" ? "area" : "account");
+  const resume = job.phase !== "draft" && !canStartAnother(job);
+  const start = () => {
+    if (canStartAnother(job)) dispatch({ type: "newRepair" });
+    go(resume ? "account" : "area");
+  };
   return (
     <div className={home ? "landing" : ""}>
-      <Header go={go} home={home} owner={owner} tech={tech} start={start} />
+      <Header
+        go={go}
+        home={home}
+        owner={owner}
+        tech={tech}
+        start={start}
+        resume={resume}
+      />
       {home ? (
-        <Home start={start} />
+        <Home start={start} resume={resume} />
       ) : owner ? (
         <Owner {...view} />
       ) : (
@@ -57,7 +75,11 @@ export function App() {
                 if (tech && event.detail > 1) event.stopPropagation();
               }}
             >
-              {tech ? <Tech {...view} /> : <Customer {...view} />}
+              {tech ? (
+                <Tech {...view} />
+              ) : (
+                <Customer {...view} previous={previous} start={start} />
+              )}
             </section>
           </div>
         </main>
