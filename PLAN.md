@@ -94,6 +94,19 @@ The twelfth slot now previews home technology. Keep it separate from computer su
 - Proposed visit: confirm equipment ownership, mounting permission, indoor/outdoor placement, power, network and cable needs. Quote hardware and labor separately. Have the customer sign in themselves, test live view and alerts with them, hand over sole account control and remove technician access. Never retain customer passwords or footage.
 - Before advertising or enabling bookings, review the specific work and territory. [NY Department of State, 19 NYCRR §195.2(b), page 8](https://dos.ny.gov/system/files/documents/2024/05/security_0.pdf#page=8) requires licensing for covered video surveillance work, including monitoring movement or intrusion. Check applicable exemptions, employee credentials, local wiring permits, privacy and recording rules, and [NYC](https://portal.311.nyc.gov/article/?kanumber=KA-01808) and [Nassau](https://www.nassaucountyny.gov/3464/About-Licensing) contractor requirements. Do not treat repair licensing as camera-installation approval.
 
+### Admin dashboard — travel settings
+
+**Owner Dashboard → Settings → Travel & fees** (planned). The owner can edit the starting values without code changes or a deployment.
+
+| Setting | Starting value | Effect |
+| --- | --- | --- |
+| Free driving distance | 5 miles | No mileage charge through 5 miles inclusive. |
+| Rate per additional mile | $2.50 | Charge only for distance beyond the free threshold. |
+| Standard driving limit | 15 miles | Beyond this limit, require owner review and a custom fee instead of automatic mileage pricing. |
+| Tolls | Itemized separately | Let the owner enter or adjust applicable tolls per quote. Show them before acceptance and payment. |
+
+**Proposed controls:** Preview mileage fees before saving (5 mi → $0, 10 mi → $12.50, 15 mi → $25, 16 mi → manual review, excluding tolls). Reject negative values or a free distance above the standard limit. Save or discard changes. Record who changed what and when. Apply new settings to new estimates; never silently reprice existing offers or bookings. Revising an issued quote requires renewed customer acceptance.
+
 ### Inventory tracking
 
 **Goal:** Before offering a visit, know whether the right part is physically in the van and free for that job. Start with one van. The following workflow is proposed for review.
@@ -146,7 +159,7 @@ Available = physical on-hand − active reservations − quarantined units. Keep
 **Screen inventory**
 
 - Customer: landing and coverage, device and issue, estimate, sign-in and recovery, address and timing, request summary, account and job history, offer and checkout with terms, confirmation, tracking, witnessed test and issue reporting, receipt, cancellation and part claims.
-- Owner: incoming requests, job detail and quote editor, schedule and assignment, [van stock](#inventory-tracking), job reservations, low-stock alerts, movement history, payment and refund exceptions, unresolved handoffs and part claims. Prioritize jobs needing action over summary charts.
+- Owner: incoming requests, job detail and quote editor, [travel settings](#admin-dashboard--travel-settings), schedule and assignment, [van stock](#inventory-tracking), job reservations, low-stock alerts, movement history, payment and refund exceptions, unresolved handoffs and part claims. Prioritize jobs needing action over summary charts.
 - Technician: today's assigned stops, address and directions, repair details, status controls, intake condition, reserved part verification, installation or return, customer testing and exception notes. Proposed access: assigned visits only, no refunds or price edits.
 
 **Walkthrough:** A customer requests Tuesday afternoon. The owner can only offer Wednesday morning and needs a different part. The customer sees both changes before paying. Verify the technician sees the right address and the customer sees completion. Repeat with an out-of-area address, expired offer, failed payment, and unavailable part.
@@ -197,11 +210,11 @@ These are proposals for discussion, not approved settings. Numerical examples ar
 | Decision | Recommendation and case | Tradeoff or missing input |
 | --- | --- | --- |
 | Service origin | Use a fixed dispatch base for eligibility. A customer's coverage shouldn't change when a van moves. Use the previous stop for actual scheduling. | Need a starting point and intended Long Island boundaries. Don't publish a home address. |
-| Radius and route | Pilot a 10-mile (16 km) driving limit and flag trips over 30 minutes each way for review. Bridges and traffic can make a straight-line circle misleading. | Test real addresses at peak hours before choosing the limit. A 45-minute job plus two 30-minute drives uses 105 minutes before setup; check earnings against that whole time. |
+| Radius and route | Start with a 15-mile driving limit for standard quotes. Longer routes require owner review. | Check peak-hour travel times before launch. A time-based review threshold remains undecided. |
 | Instant estimates | Selected: automatic estimates for current model and repair prices, followed by owner review. | Confirm the first price list and suppliers. Keep manual requests possible without inventing a price. |
 | Repair menu | Start with screens and batteries on supported devices. Route charging issues to diagnosis before promising a port replacement. | Narrower menu, but fewer uncertain jobs in a van. Confirm skills, safe working conditions and available tools before listing a repair. |
 | Estimate source | Maintain a dated price table by model, repair and part grade. Use landed part cost, labor, overhead and margin. Flag stale or missing entries for review rather than guessing. | Manual updates are simpler to audit than supplier automation but need an owner. Use clearly marked examples in design only. |
-| Travel and fees | Selected: free through a threshold, then a distance fee up to the standard limit. Beyond that, owner review and a custom fee. Show travel, discounts and applicable tax separately. | Set the origin, free distance, standard limit, mileage rate, trip basis and rounding. The suggested 10-mile limit is not an approved setting or a free-travel allowance. Diagnostic fees remain open. |
+| Travel and fees | Start with 5 miles free, then $2.50 per additional mile through 15 miles. See [owner-editable settings](#admin-dashboard--travel-settings). Itemize tolls, discounts and applicable tax. | Confirm the origin, trip basis, fractional-mile rounding and any diagnostic fee. |
 | Brand | Use a short expandable name with “Phone repair at your door” prominent on the van and homepage. Lead with the estimate and explain testing before the customer pays. | A descriptive phone-only name needs less explanation but limits expansion. See shortlist below. |
 
 ### Before prototype approval
