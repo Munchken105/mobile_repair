@@ -60,7 +60,7 @@ Review these alongside the [stock workflow](./PLAN.md#inventory-tracking). Use t
 | --- | --- | --- | --- |
 | P11 | Customer accepts an iPhone 6 estimate with a $60 part. Try pending, failed and verified upfront payments. After correct receipt and allocation, accept a $150 final total. Replay each payment notification. | Only verified $60 capture enables one supplier purchase, never a booking or dispatch. Credit $60 once; collect only $90. Confirm once with a valid slot and $150 verified across both payments. A pending balance blocks dispatch. | Prevents ordering on an unpaid promise, charging twice for the part or dispatching after only the first payment. |
 
-Amounts are illustrative. [Special-order payment timing](./PLAN.md#special-order-review) is selected; B5, I5 and P11 remain for test review. B5 covers owner decisions, I5 covers physical receipt and P11 covers the two-stage balance. Reuse P3 for retries per stage, P5 for refund limits per capture and P10 for reconciliation by stage. Do not assume special-order refund terms in C3.
+Amounts are illustrative. [Special-order payment and cancellation policies](./PLAN.md#special-order-review) are selected; B5, I5 and P11 remain for test review. B5 covers owner decisions, I5 covers physical receipt and P11 covers the two-stage balance. Reuse P3 for retries per stage, P5 for refund limits per capture, P10 for reconciliation by stage and C3 for cancellation outcomes.
 
 Home technology stays covered by UI1 as an inactive preview. Add installation-specific cases only after the scope and legal requirements are confirmed.
 
@@ -70,9 +70,21 @@ Home technology stays covered by UI1 as an inactive preview. Add installation-sp
 | --- | --- | --- | --- |
 | C1 | Use email recovery on another device, then reuse the link. | First valid use restores access without the broken phone; replay fails. | Prevents customer lockout and link reuse. |
 | C2 | A requested replacement slot gets taken during rescheduling. | Retain original booking and payment. | A failed move must not cost a customer the visit. |
-| C3 | Cancel before departure under the proposed full-refund policy. | Release capacity and initiate one refund or release an uncaptured hold. | P4 and P5 don't verify that cancellation actually triggers repayment. |
+| C3 | Cancel before dispatch. Vary the cancellation reason, supplier order status and documented net loss using the examples below. | Block dispatch and further purchasing, release unused holds, and initiate the correct refund across original payments exactly once. Show the calculation and actual status. | P4 and P5 cover dispatch and refund integrity, not whether cancellation triggers the correct repayment. |
 | C4 | If Nassau is enabled and an applicable cancellation period restricts early work, request a same-day visit without the required documentation. | Show the required notice and prevent early work. Permit work once the confirmed waiting period ends or a valid exception is documented. | A free calendar slot and successful payment alone may not authorize the repair. Finalize this case only after the [local review](./PLAN.md#new-york-launch-checks). |
 | C5 | If live uploads ship, open an attached photo as the submitting customer, owner, assigned technician and an unrelated account. Reassign the job and retry as the former technician. | Only currently authorized people can retrieve the image, including through a direct link. | A private job page alone does not protect a photograph shared by URL. |
+
+### C3 — cancellation examples
+
+Use one parameterized case. The deduction-enabled example is a hypothetical fixture, not legal clearance.
+
+| Scenario | Paid | Expected refund | Why |
+| --- | ---: | ---: | --- |
+| Ordinary repair, proposed full-refund policy | $150 | $150 | Special-order deductions must not affect ordinary visits. |
+| Customer cancels before supplier purchase | $60 | $60 | Payment alone does not establish an order cost. |
+| Customer cancels after purchase; $20 documented loss less $8 supplier credit, deduction explicitly permitted | $150 across both payments | $138 | Deduct only the $12 net loss, not the full part price or gross cost. |
+| Customer cancels after purchase; loss fully recoverable, unsupported or not legally cleared | $60 | $60 | No unverified deduction or automatic forfeiture. |
+| Company cancels or supplier cannot deliver, even with a documented loss | $150 across both payments | $150 | The customer does not bear our fulfillment failure. |
 
 ## Review before coding
 

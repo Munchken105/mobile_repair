@@ -117,7 +117,13 @@ Available = physical on-hand − active reservations − quarantined units. Keep
 4. **Selected payment policy (A):** After customer acceptance, collect the quoted customer-facing part price upfront. Only verified capture authorizes the owner to place the supplier order. Show “Part paid — visit not booked.” Do not reserve van time or mark the supplier order placed just because payment cleared.
 5. **Receive and schedule:** Track the order against the request. Inbound stock is not available stock. Verify the received part and allocate it to the intended job before offering a visit. Show the final itemized total, credit the verified part payment once, and collect only the remaining balance after the customer accepts the visit offer. Require full verified payment before dispatch.
 
-**Open:** Set cancellation and refund terms before and after supplier purchase, including supplier non-delivery. Do not assume the upfront payment is nonrefundable. Resolve tax timing and the New York review before live collection. Add both payment stages to the next customer and owner prototype review.
+**Selected special-order cancellation policy (A), before dispatch:**
+
+- Customer cancels before the supplier order is placed: stop purchasing and refund everything paid. Taking the part payment is not proof of a supplier order.
+- Customer cancels after the order is placed: refund everything paid less only documented, unrecoverable costs attributable to that order, and only where legally permitted. No automatic forfeiture or flat fee. If costs are recoverable, unsupported or not cleared for deduction, refund in full.
+- We cancel or cannot supply the part: refund everything paid, even if the supplier charged us.
+
+**Still open:** Confirm tax treatment and complete the [New York review](#new-york-launch-checks) before live collection or deductions. Show the policy before payment and the itemized refund in the next customer and owner prototype review.
 
 ### Feature priorities for the prototype
 
@@ -206,7 +212,7 @@ These are proposals for discussion, not approved settings. Numerical examples ar
 | Staffing | Use one shared van calendar. Reserve the van and assigned technician for each visit, including travel. | Changing technicians cannot create a second van. Technician count and shifts remain open. |
 | Offer and hold | Pilot a 60-minute hold from offer issuance; reserve stock and capacity when offering, revalidate at checkout. Show local expiry and a request-new-time action. Expire open checkout when the hold ends. | Long holds block other jobs; short ones penalize customers with broken phones. Don't reset the deadline on refresh. Reconcile any payment racing expiry. See [Checkout expiration](https://docs.stripe.com/payments/checkout/managing-limited-inventory). |
 | Rescheduling | Allow free changes before dispatch, keeping the old slot until the replacement is secured atomically. Carry over payment if unchanged; disclose and settle any difference. | More scheduling logic, but customers don't lose their booking or pay twice. After dispatch, route changes to the owner. |
-| Cancellation and no-show | Propose full refund before dispatch. After departure, log arrival and contact attempts for owner review. Start without an automatic penalty. | Absorbs wasted travel. Only introduce a clearly disclosed, locally permitted fee if actual losses justify it. |
+| Cancellation and no-show | For ordinary repairs, propose full refund before dispatch. For special orders, use the [selected cancellation policy](#special-order-review). After departure, log arrival and contact attempts for owner review. Start without an automatic penalty. | Absorbs wasted travel. Only introduce a clearly disclosed, locally permitted fee if actual losses justify it. |
 | Refunds | If we cancel or cannot deliver the agreed repair, offer a full refund or customer-chosen rebooking. For partial work, document what was authorized and agree on a remedy; don't invent deductions afterward. | Costs more than blanket store credit but makes prepayment easier to trust. Refund to the original method and show progress. |
 | Handoff and warranty | Require witnessed visual and functional checks. No extra voluntary warranty beyond verified replacement-part defects. Recommend covering the faulty part, fitting and return trip so the customer isn't charged twice. | A part-only remedy costs less but may leave the customer paying to fix the same fault. Confirm duration, diagnosis cost and remedy after checking local rules and supplier terms. See [handoff and claims](./SERVICE.md#witnessed-handoff). |
 

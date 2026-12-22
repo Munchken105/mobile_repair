@@ -22,6 +22,14 @@ For the later visit checkout, apply the verified, unrefunded part credit to the 
 8. **Post-service disputes (P9):** alert the owner with the response deadline. Collect only the disputed job’s approved quote and terms, payment receipt, service and part record, customer test response, technician witness record and relevant correspondence. Flag missing evidence; never fabricate a pass or assume a dispute will be won.
 9. **Daily reconciliation (P10):** compare provider captures and refunds against internal records in both directions by transaction ID, job, currency, amount and status. Flag unexplained differences for owner review. Rerunning a day must not duplicate alerts or move money.
 
+## Special-order cancellations before dispatch
+
+Apply the [selected policy](./PLAN.md#special-order-review) across both payments. Record who cancelled, when, and the supplier order reference and placement time, if any. Stop pending purchasing and dispatch, release unused reservations and reconcile any payment still in flight.
+
+Default to a full refund. Only for a customer cancellation after supplier purchase may the owner propose a deduction. Record the invoice, return or cancellation terms, supplier credits and evidence of the remaining loss. Deduct only a documented, legally cleared net loss, never more than the amount paid. No deduction for supplier non-delivery or company cancellation. Keep deductions disabled pending legal review.
+
+Show payments received, each allowed deduction and reason, and the refund amount and status. Apply the existing refund controls to each original payment, accounting for prior and pending refunds so retries cannot pay twice.
+
 ## Security baseline
 
 - Use HTTPS throughout with managed certificates and renewal alerts, TLS 1.3 preferred, TLS 1.2 minimum, no legacy SSL. Enforce HSTS after domain testing. Use verified TLS to the database and encrypt storage and backups with managed keys. Don't build custom encryption.
