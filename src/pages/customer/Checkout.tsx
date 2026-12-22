@@ -1,22 +1,15 @@
 import { customerControls } from "../../components/customerControls";
 import { Action, Item, Note, Pair, Bill, Title } from "../../components";
 import type { View } from "../../navigation";
-import { appointment, windows } from "../../mocks/demo";
+import { appointment } from "../../mocks/demo";
+import { Reschedule } from "./Reschedule";
 export function Checkout(view: View) {
   const { job: j, page, act } = view;
   const p = view.job.phase;
   const { nav, next, details, receipt, expired, newTime, back } =
     customerControls(view);
   if (page === "reschedule" && ["offered", "accepted", "expired"].includes(p))
-    return (
-      <>
-        {back("account", "My account")}
-        <Title>Request another time</Title>
-        <p>The prior hold will be released. No payment will be taken.</p>
-        <Item title={windows[1]}>Subject to availability</Item>
-        <Action onClick={next("requested")}>Send new preference</Action>
-      </>
-    );
+    return <Reschedule {...view} />;
   if (page === "terms" && p === "offered")
     return (
       <>

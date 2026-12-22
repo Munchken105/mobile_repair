@@ -89,6 +89,8 @@ export const canOffer = (j: Job) =>
   j.phase === "requested" &&
   j.offerReview === "assigned" &&
   inventory(j).available > 0;
+export const alternativeWindows = (j: Job) =>
+  windows.filter((window) => window !== j.window);
 export const attemptNumber = (j: Job) => j.priorAttempts.length + 1;
 export function inventory(j: Job) {
   const onHand = j.part === "installed" ? 1 : 2,
@@ -124,6 +126,7 @@ const transitions = {
   manual: [],
 } satisfies Record<Phase, Phase[]>;
 export type Action =
+  | { type: "reschedule"; window: string }
   | { type: "approveQuote" }
   | { type: "assignAlex" }
   | { type: "recordIntake" }
@@ -200,18 +203,31 @@ function update(j: Job, a: Action): Job {
       phase: count === checks.length ? "customer" : "testing",
     };
   }
-  const p = a.phase;
+  const p = a.type === "reschedule" ? "requested" : a.phase;
   const allowed: Phase[] = transitions[j.phase];
   if (!allowed.includes(p)) return j;
   if (j.phase === "repair" && (!j.intake || j.part !== "held")) return j;
-  if (p === "requested" && (!j.window || !priced(j))) return j;
+  if (p === "requested") {
+    if (!j.window || !priced(j)) return j;
+    if (a.type === "reschedule") {
+      if (
+        j.phase === "draft" ||
+        !alternativeWindows(j).some((w) => w === a.window)
+      )
+        return j;
+    } else if (j.phase !== "draft") return j;
+  }
   if (p === "offered" && !canOffer(j)) return j;
   if (p === "travel" && !canDispatch(j)) return j;
   if (p === "complete" && j.checks !== checks.length) return j;
-  const next: Job = { ...j, phase: p, reason: a.reason ?? "" };
+  const next: Job = {
+    ...j,
+    phase: p,
+    reason: a.type === "move" ? (a.reason ?? "") : "",
+  };
   if (p === "requested") {
     next.offerReview = "unreviewed";
-    if (j.phase !== "draft") next.window = windows[1];
+    if (a.type === "reschedule") next.window = a.window;
   }
   if (j.phase === "issue" && p === "testing") {
     next.priorAttempts = [
@@ -232,9 +248,9 @@ function update(j: Job, a: Action): Job {
     move("free", "Hold released");
   if (p === "testing" && j.part === "held")
     move("installed", "Installed S14-B");
-  if (p === "paused" && a.reason === "Damaged part")
+  if (p === "paused" && next.reason === "Damaged part")
     move("suspect", "Quarantined");
-  if (p === "paused" && a.reason === "Unused part")
+  if (p === "paused" && next.reason === "Unused part")
     move("free", "Returned unused");
   return next;
 }
