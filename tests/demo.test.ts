@@ -1,6 +1,12 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { demo, initial, inventory, canDispatch } from "../src/mocks/demo.ts";
+import {
+  checks,
+  demo,
+  initial,
+  inventory,
+  canDispatch,
+} from "../src/mocks/demo.ts";
 import type { Job, Phase } from "../src/mocks/demo.ts";
 const move = (j: Job, phase: Phase) => demo.update(j, { type: "move", phase });
 const booked = demo.update(initial, { type: "preview", phase: "booked" });
@@ -24,14 +30,59 @@ test("Cancellation releases stock exactly once and blocks departure", () => {
   assert.equal(move(cancelled, "refund"), cancelled);
   assert.equal(canDispatch(cancelled), false);
 });
-test("Failed handoff keeps the installed part consumed and requires a full retest", () => {
-  const testing = move(move(move(booked, "travel"), "repair"), "testing");
-  const issue = move(demo.update(testing, { type: "pass" }), "issue");
+const arrived = move(move(booked, "travel"), "repair");
+const intake = demo.update(arrived, { type: "recordIntake" });
+const testing = move(intake, "testing");
+
+test("CR-03: arrival alone cannot consume the reserved screen", () => {
+  assert.equal(move(arrived, "testing"), arrived);
+  assert.equal(arrived.part, "held");
+  assert.equal(testing.part, "installed");
+  assert.equal(move(testing, "testing"), testing);
+});
+
+test("CR-01: a pass belongs to one check on one attempt", () => {
+  const pass = { type: "pass", check: checks[0], attempt: 1 } as const;
+  const first = demo.update(testing, pass);
+  assert.equal(first.checks, 1);
+  assert.equal(
+    demo.update(first, pass),
+    first,
+    "duplicate must not pass check two",
+  );
+  const issue = demo.update(first, {
+    type: "move",
+    phase: "issue",
+    reason: "Unable to test",
+  });
+  const retry = move(issue, "testing");
+  assert.equal(
+    demo.update(retry, pass),
+    retry,
+    "old pass must not count on retest",
+  );
+});
+
+test("CR-02: a successful retest preserves the original failure and consumes no extra part", () => {
+  const first = demo.update(testing, {
+    type: "pass",
+    check: checks[0],
+    attempt: 1,
+  });
+  const reason = "Brightness and colors failed";
+  const issue = demo.update(first, { type: "move", phase: "issue", reason });
   assert.equal(move(issue, "complete"), issue);
   const retry = move(issue, "testing");
   assert.equal(retry.checks, 0);
   assert.deepEqual(retry.log, testing.log);
   assert.equal(inventory(retry).available, 0);
+  const passed = checks.reduce(
+    (job, check) => demo.update(job, { type: "pass", check, attempt: 2 }),
+    retry,
+  );
+  const done = move(move(passed, "witness"), "complete");
+  assert.equal(done.phase, "complete");
+  assert.deepEqual(done.priorAttempts, [{ passed: 1, reason }]);
 });
 test("Completion requires all checks, customer confirmation and a separate witness", () => {
   const done = demo.update(initial, { type: "preview", phase: "complete" });
