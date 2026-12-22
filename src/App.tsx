@@ -31,7 +31,7 @@ export function App() {
       main.tabIndex = -1;
       main.focus({ preventScroll: true });
     }
-  }, [page, job.phase, job.checks]);
+  }, [page, job.phase, job.intake, job.checks]);
   const home = page === "home",
     tech = ["tech", "part"].includes(page),
     owner = ownerPages.includes(page);

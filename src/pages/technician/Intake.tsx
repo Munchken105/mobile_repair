@@ -1,8 +1,8 @@
 import { Action, Item, Note, Photo, Title } from "../../components";
 import type { View } from "../../navigation";
-import type { Phase } from "../../mocks/demo";
+import { sampleIntake, type Phase } from "../../mocks/demo";
 export function Intake(view: View) {
-  const { job: j, page, act, go } = view;
+  const { job: j, act, go } = view;
   const p = j.phase;
   const move =
     (phase: Phase, reason = "") =>
@@ -24,7 +24,7 @@ export function Intake(view: View) {
         </>
       );
     case "repair":
-      if (page === "part")
+      if (j.intake)
         return (
           <>
             <Title>Verify the part</Title>
@@ -53,14 +53,14 @@ export function Intake(view: View) {
         <>
           <Title>Device intake</Title>
           <Photo photo={j.photo} />
-          <Item title="Sample intake record">
-            Cracked front glass. Edges intact. Touch works before repair.
-          </Item>
+          <Item title="Sample intake record">{sampleIntake}</Item>
           <p>
             Agree on damage, get consent before photos and let the customer
             unlock the phone.
           </p>
-          <Action onClick={() => go("part")}>Record intake and continue</Action>
+          <Action onClick={() => act({ type: "recordIntake" }, "part")}>
+            Record intake and continue
+          </Action>
           {customer}
         </>
       );

@@ -13,6 +13,8 @@ export const windows = [
   "Thursday, Feb 11 · 12–4 PM",
 ] as const;
 export const appointment = "Wednesday, Feb 10 · 9–11 AM";
+export const sampleIntake =
+  "Cracked front glass. Edges intact. Touch works before repair.";
 export type Phase =
   | "draft"
   | "requested"
@@ -41,6 +43,7 @@ export interface Job {
   window: string;
   model: string;
   problem: string;
+  intake: string | null;
   checks: number;
   part: "free" | "held" | "installed" | "suspect";
   reason: string;
@@ -53,6 +56,7 @@ export const initial: Job = {
   window: "",
   model: "iPhone 14",
   problem: "Cracked screen",
+  intake: null,
   checks: 0,
   part: "free",
   reason: "",
@@ -111,6 +115,7 @@ const transitions = {
   manual: [],
 } satisfies Record<Phase, Phase[]>;
 export type Action =
+  | { type: "recordIntake" }
   | { type: "move"; phase: Phase; reason?: string }
   | { type: "pass" }
   | {
@@ -141,6 +146,7 @@ function update(j: Job, a: Action): Job {
       "complete",
     ] as const) {
       sample = update(sample, { type: "move", phase });
+      if (phase === "repair") sample = update(sample, { type: "recordIntake" });
       if (phase === "testing")
         for (const _check of checks) sample = update(sample, { type: "pass" });
       if (phase === a.phase) break;
@@ -148,6 +154,10 @@ function update(j: Job, a: Action): Job {
     return sample;
   }
   if (a.type === "draft") return j.phase === "draft" ? { ...j, ...a.patch } : j;
+  if (a.type === "recordIntake")
+    return j.phase === "repair" && !j.intake
+      ? { ...j, intake: sampleIntake }
+      : j;
   if (a.type === "pass") {
     if (j.phase !== "testing") return j;
     const count = j.checks + 1;
@@ -160,6 +170,7 @@ function update(j: Job, a: Action): Job {
   const p = a.phase;
   const allowed: Phase[] = transitions[j.phase];
   if (!allowed.includes(p)) return j;
+  if (j.phase === "repair" && (!j.intake || j.part !== "held")) return j;
   if (p === "requested" && (!j.window || !priced(j))) return j;
   if (p === "offered" && !inventory(j).available) return j;
   if (p === "travel" && !canDispatch(j)) return j;
