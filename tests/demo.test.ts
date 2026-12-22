@@ -6,6 +6,7 @@ import {
   initial,
   inventory,
   canDispatch,
+  windows,
 } from "../src/mocks/demo.ts";
 import type { Job, Phase } from "../src/mocks/demo.ts";
 const move = (j: Job, phase: Phase) => demo.update(j, { type: "move", phase });
@@ -21,13 +22,36 @@ test("CR-04: each submitted request needs quote approval then assignment before 
   const offer = move(assigned, "offered");
   assert.equal(offer.phase, "offered");
   assert.equal(inventory(offer).reserved, 1);
-  const revised = move(offer, "requested");
+  const revised = demo.update(offer, {
+    type: "reschedule",
+    window: windows[1],
+  });
   assert.equal(revised.phase, "requested");
   assert.equal(
     move(revised, "offered"),
     revised,
     "previous approval cannot be reused",
   );
+});
+test("CR-07: release a hold only for a different listed preference", () => {
+  const offer = demo.update(initial, { type: "preview", phase: "offered" });
+  for (const [original, other] of [
+    [windows[0], windows[1]],
+    [windows[1], windows[0]],
+  ] as const) {
+    const held = { ...offer, window: original };
+    for (const invalid of [original, "", "unlisted"]) {
+      assert.equal(
+        demo.update(held, { type: "reschedule", window: invalid }),
+        held,
+      );
+    }
+    assert.equal(move(held, "requested"), held, "no implicit replacement");
+    const revised = demo.update(held, { type: "reschedule", window: other });
+    assert.equal(revised.window, other);
+    assert.equal(revised.part, "free");
+    assert.equal(revised.log.length, held.log.length + 1);
+  }
 });
 test("A checkout return cannot send the van or allocate a second screen", () => {
   const pending = move(

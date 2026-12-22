@@ -55,7 +55,17 @@ test("CR-06: released visits clear both travel blocks without removing the next 
     await page.goto(url + "#account");
     await click(sample, /^Owner$/, "Calendar");
     await main.getByText("Travel to Flushing").waitFor();
-    await click("Demo: customer account", ...release, /^Owner$/, "Calendar");
+    await click("Demo: customer account", ...release);
+    if (release.at(-1) === "Demo: payment after expiry") {
+      await click("View payment receipt");
+      await main.getByRole("heading", { name: "Payment receipt" }).waitFor();
+      assert.match(
+        await main.innerText(),
+        /under review.*no visit booked/i,
+        "CR-10: a late receipt must not imply a booking",
+      );
+    }
+    await click(/^Owner$/, "Calendar");
     await main.getByText("Van calendar").waitFor();
     const calendar = await main.innerText();
     assert.doesNotMatch(
