@@ -45,6 +45,7 @@ export interface Job {
   problem: string;
   intake: string | null;
   checks: number;
+  priorAttempts: readonly { passed: number; reason: string }[];
   part: "free" | "held" | "installed" | "suspect";
   reason: string;
   log: string[];
@@ -58,6 +59,7 @@ export const initial: Job = {
   problem: "Cracked screen",
   intake: null,
   checks: 0,
+  priorAttempts: [],
   part: "free",
   reason: "",
   log: ["Received unit 084 · Bin A-04", "Unit 083 quarantined · Flicker"],
@@ -177,7 +179,13 @@ function update(j: Job, a: Action): Job {
   if (p === "complete" && j.checks !== checks.length) return j;
   const next: Job = { ...j, phase: p, reason: a.reason ?? "" };
   if (p === "requested" && j.phase !== "draft") next.window = windows[1];
-  if (p === "testing") next.checks = 0;
+  if (j.phase === "issue" && p === "testing") {
+    next.priorAttempts = [
+      ...j.priorAttempts,
+      { passed: j.checks, reason: j.reason },
+    ];
+    next.checks = 0;
+  }
   const move = (part: Job["part"], message: string) => {
     next.part = part;
     next.log = [...j.log, message + " · #1042 / 084"];

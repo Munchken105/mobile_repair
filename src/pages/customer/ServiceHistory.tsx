@@ -1,9 +1,16 @@
 import { customerControls } from "../../components/customerControls";
-import { Action, Item, Note, Pair, Title } from "../../components";
+import {
+  Action,
+  HandoffHistory,
+  Item,
+  Note,
+  Pair,
+  Title,
+} from "../../components";
 import type { View } from "../../navigation";
 import { checks } from "../../mocks/demo";
 export function ServiceHistory(view: View) {
-  const { page } = view;
+  const { page, job } = view;
   const { nav, next, receipt } = customerControls(view);
   return (
     <>
@@ -17,6 +24,7 @@ export function ServiceHistory(view: View) {
       {checks.map((c) => (
         <Pair key={c} title={c} value="Passed" />
       ))}
+      <HandoffHistory priorAttempts={job.priorAttempts} />
       {receipt}
       {page === "claim" ? (
         <>

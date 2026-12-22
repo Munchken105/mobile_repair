@@ -1,4 +1,12 @@
-import { Action, Item, Note, Pair, Photo, Title } from "../../components";
+import {
+  Action,
+  HandoffHistory,
+  Item,
+  Note,
+  Pair,
+  Photo,
+  Title,
+} from "../../components";
 import type { View } from "../../navigation";
 export function Exceptions(view: View) {
   const { job: j, act, go } = view;
@@ -31,6 +39,7 @@ export function Exceptions(view: View) {
               "Dispatch blocked. Review the payment record before any action."}
           </Note>
           {details}
+          <HandoffHistory priorAttempts={j.priorAttempts} />
           {p === "issue" && (
             <>
               <p>

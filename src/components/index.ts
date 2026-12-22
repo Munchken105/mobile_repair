@@ -6,3 +6,4 @@ export { Bill } from "./Bill";
 export { Scene } from "./Scene";
 export { Photo } from "./Photo";
 export { Title } from "./Title";
+export { HandoffHistory } from "./HandoffHistory";
