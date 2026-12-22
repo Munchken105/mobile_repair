@@ -10,6 +10,25 @@ import {
 import type { Job, Phase } from "../src/mocks/demo.ts";
 const move = (j: Job, phase: Phase) => demo.update(j, { type: "move", phase });
 const booked = demo.update(initial, { type: "preview", phase: "booked" });
+test("CR-04: each submitted request needs quote approval then assignment before a hold", () => {
+  const request = demo.update(initial, { type: "preview", phase: "requested" });
+  assert.equal(move(request, "offered"), request, "unreviewed quote");
+  assert.equal(demo.update(request, { type: "assignAlex" }), request);
+  const approved = demo.update(request, { type: "approveQuote" });
+  assert.equal(move(approved, "offered"), approved, "missing assignment");
+  const assigned = demo.update(approved, { type: "assignAlex" });
+  assert.equal(inventory(assigned).reserved, 0);
+  const offer = move(assigned, "offered");
+  assert.equal(offer.phase, "offered");
+  assert.equal(inventory(offer).reserved, 1);
+  const revised = move(offer, "requested");
+  assert.equal(revised.phase, "requested");
+  assert.equal(
+    move(revised, "offered"),
+    revised,
+    "previous approval cannot be reused",
+  );
+});
 test("A checkout return cannot send the van or allocate a second screen", () => {
   const pending = move(
     move(
