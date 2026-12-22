@@ -3,9 +3,8 @@ import { Action, Item, Note, Bill, Title } from "../../components";
 import type { View } from "../../navigation";
 import { appointment } from "../../mocks/demo";
 export function Quote(view: View) {
-  const { job: j, go } = view;
+  const { job: j, go, act } = view;
   const p = j.phase;
-  const nav = (s: string) => () => go(s);
   if (p === "requested")
     return (
       <>
@@ -17,7 +16,13 @@ export function Quote(view: View) {
         <Note title="Explain changes" warn>
           {j.window} is full. Offer {appointment} ET instead.
         </Note>
-        <Action onClick={nav("assign")}>Review assignment</Action>
+        {j.offerReview === "unreviewed" ? (
+          <Action onClick={() => act({ type: "approveQuote" }, "assign")}>
+            Approve quote & review assignment
+          </Action>
+        ) : (
+          <Action onClick={() => go("assign")}>Review assignment</Action>
+        )}
       </>
     );
   return <RequestDetails {...view} />;

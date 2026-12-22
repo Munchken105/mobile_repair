@@ -1,14 +1,9 @@
 import { Action, Item, Title } from "../../components";
 import type { View } from "../../navigation";
-import { inventory } from "../../mocks/demo";
+import { canOffer } from "../../mocks/demo";
 export function Calendar(view: View) {
   const { job: j, act, go } = view;
   const p = j.phase;
-  const stock = inventory(j);
-  const nav = (s: string) => () => go(s);
-  const customer = (
-    <button onClick={nav("account")}>Demo: customer account</button>
-  );
   return (
     <>
       <Title>Van calendar</Title>
@@ -26,14 +21,20 @@ export function Calendar(view: View) {
       </Item>
       <Item title="11–11:30 AM">Travel buffer</Item>
       <Item title="11:30 AM–1 PM">#1044 · Battery replacement</Item>
-      {p === "requested" && stock.available > 0 ? (
+      {p !== "requested" ? (
+        <button onClick={() => go("account")}>Demo: customer account</button>
+      ) : j.offerReview === "unreviewed" ? (
+        <Action onClick={() => go("quote")}>Review revised quote</Action>
+      ) : j.offerReview === "approved" ? (
+        <Action onClick={() => go("assign")}>Review assignment</Action>
+      ) : canOffer(j) ? (
         <Action
           onClick={() => act({ type: "move", phase: "offered" }, "account")}
         >
           Hold & send sample offer
         </Action>
       ) : (
-        customer
+        <p>No compatible screen available. No hold was placed.</p>
       )}
     </>
   );

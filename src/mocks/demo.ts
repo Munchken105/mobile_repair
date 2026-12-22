@@ -38,6 +38,7 @@ export type Phase =
   | "manual";
 export interface Job {
   phase: Phase;
+  offerReview: "unreviewed" | "approved" | "assigned";
   photo: "Screen damage" | "Screen close-up" | null;
   parking: boolean;
   window: string;
@@ -52,6 +53,7 @@ export interface Job {
 }
 export const initial: Job = {
   phase: "draft",
+  offerReview: "unreviewed",
   photo: "Screen damage",
   parking: false,
   window: "",
@@ -82,7 +84,11 @@ export const paid = (j: Job) =>
     "late",
   ].includes(j.phase);
 export const canDispatch = (j: Job) =>
-  j.phase === "booked" && j.part === "held";
+  j.phase === "booked" && j.offerReview === "assigned" && j.part === "held";
+export const canOffer = (j: Job) =>
+  j.phase === "requested" &&
+  j.offerReview === "assigned" &&
+  inventory(j).available > 0;
 export const attemptNumber = (j: Job) => j.priorAttempts.length + 1;
 export function inventory(j: Job) {
   const onHand = j.part === "installed" ? 1 : 2,
@@ -118,6 +124,8 @@ const transitions = {
   manual: [],
 } satisfies Record<Phase, Phase[]>;
 export type Action =
+  | { type: "approveQuote" }
+  | { type: "assignAlex" }
   | { type: "recordIntake" }
   | { type: "move"; phase: Phase; reason?: string }
   | { type: "pass"; check: (typeof checks)[number]; attempt: number }
@@ -148,6 +156,10 @@ function update(j: Job, a: Action): Job {
       "witness",
       "complete",
     ] as const) {
+      if (phase === "offered") {
+        sample = update(sample, { type: "approveQuote" });
+        sample = update(sample, { type: "assignAlex" });
+      }
       sample = update(sample, { type: "move", phase });
       if (phase === "repair") sample = update(sample, { type: "recordIntake" });
       if (phase === "testing")
@@ -162,6 +174,14 @@ function update(j: Job, a: Action): Job {
     return sample;
   }
   if (a.type === "draft") return j.phase === "draft" ? { ...j, ...a.patch } : j;
+  if (a.type === "approveQuote")
+    return j.phase === "requested" && j.offerReview === "unreviewed"
+      ? { ...j, offerReview: "approved" }
+      : j;
+  if (a.type === "assignAlex")
+    return j.phase === "requested" && j.offerReview === "approved"
+      ? { ...j, offerReview: "assigned" }
+      : j;
   if (a.type === "recordIntake")
     return j.phase === "repair" && !j.intake
       ? { ...j, intake: sampleIntake }
@@ -185,11 +205,14 @@ function update(j: Job, a: Action): Job {
   if (!allowed.includes(p)) return j;
   if (j.phase === "repair" && (!j.intake || j.part !== "held")) return j;
   if (p === "requested" && (!j.window || !priced(j))) return j;
-  if (p === "offered" && !inventory(j).available) return j;
+  if (p === "offered" && !canOffer(j)) return j;
   if (p === "travel" && !canDispatch(j)) return j;
   if (p === "complete" && j.checks !== checks.length) return j;
   const next: Job = { ...j, phase: p, reason: a.reason ?? "" };
-  if (p === "requested" && j.phase !== "draft") next.window = windows[1];
+  if (p === "requested") {
+    next.offerReview = "unreviewed";
+    if (j.phase !== "draft") next.window = windows[1];
+  }
   if (j.phase === "issue" && p === "testing") {
     next.priorAttempts = [
       ...j.priorAttempts,

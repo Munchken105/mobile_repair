@@ -1,10 +1,12 @@
 import { Action, Item, Title } from "../../components";
 import type { View } from "../../navigation";
 import { appointment } from "../../mocks/demo";
+import { Quote } from "./Quote";
 export function Assignment(view: View) {
-  const { go } = view;
+  const { job, act, go } = view;
+  if (job.phase !== "requested" || job.offerReview === "unreviewed")
+    return <Quote {...view} />;
 
-  const nav = (s: string) => () => go(s);
   return (
     <>
       <Title>Assign the visit</Title>
@@ -13,7 +15,13 @@ export function Assignment(view: View) {
         Qualified · Available · Van 01
       </Item>
       <Item title="Other technician">Outside shift · Not available</Item>
-      <Action onClick={nav("calendar")}>Assign Alex & review route</Action>
+      {job.offerReview === "assigned" ? (
+        <Action onClick={() => go("calendar")}>Review route</Action>
+      ) : (
+        <Action onClick={() => act({ type: "assignAlex" }, "calendar")}>
+          Assign Alex & review route
+        </Action>
+      )}
     </>
   );
 }
