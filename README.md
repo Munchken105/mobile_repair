@@ -42,6 +42,9 @@ See the [module review tracker](CODE-REVIEW.md) for open findings, regression ch
 
 ## Why the tests exist
 
-The [demo tests](tests/demo.test.ts) check five risks: dispatching on an unverified payment, releasing the same part twice after cancellation, consuming a second unit during retest, completing without both confirmations, and quoting unknown hardware or retaining a removed photo. These are frontend simulations, not evidence of live security.
+- `npm test` runs the [workflow tests](tests/demo.test.ts) with Node. They check dispatch, stock, intake, duplicate and stale check results, retest history, both confirmations, and unknown phones or removed photos.
+- `npm run test:browser` runs one [technician walkthrough](tests/browser/handoff.test.ts) against a temporary local Vite server. Use installed Edge on Windows or Chrome elsewhere, or set `BROWSER_CHANNEL` to the installed channel (such as `chrome` or `msedge`). The browser is needed because a second click can hit a different button after the screen changes.
+
+Track each bug and its intended behavior in the [review log](CODE-REVIEW.md). Extend a related test before adding a new one. These checks exercise the in-memory prototype, not live security or persistence.
 
 See the [Figma review guide](FIGMA.md), [project plan](PLAN.md), [payment and handoff proposals](SERVICE.md) and [test plan](TEST-PLAN.md). Review the coded UI and agree on justified backend tests before implementing any server features.
