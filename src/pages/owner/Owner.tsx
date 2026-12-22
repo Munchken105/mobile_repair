@@ -33,7 +33,8 @@ export function Owner(view: View) {
   };
   const Panel = panels[page] ?? RequestQueue;
   const emptyRequest =
-    j.phase === "draft" && ["job", "quote", "assign", "dispatch"].includes(page);
+    j.phase === "draft" &&
+    ["job", "quote", "assign", "dispatch"].includes(page);
   return (
     <main className="owner">
       <aside>

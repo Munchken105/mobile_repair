@@ -8,9 +8,7 @@ test("CR-05 / CR-04: private draft stays hidden until submission, then calendar 
   await page.goto(url + "#schedule");
   await click("Tuesday", "Add a parking note", "Owner", "Needs a quote");
   await page.waitForURL("**/#job");
-  await page
-    .getByRole("heading", { level: 1, name: /Request #1042|No requests/i })
-    .waitFor();
+  await main.getByRole("heading", { name: "No requests yet" }).waitFor();
   assert.doesNotMatch(
     await main.innerText(),
     /Screen damage|side driveway|Sample Lane|#1042/i,
@@ -27,12 +25,10 @@ test("CR-05 / CR-04: private draft stays hidden until submission, then calendar 
   await click("Calendar");
   await main.getByText("Van calendar").waitFor();
   assert.equal(await button("Hold & send").count(), 0);
-  await click(
-    "Review revised quote",
-    "Approve quote",
-    "Assign Alex",
-    "Hold & send",
-  );
+  await click("Review revised quote", "Approve quote", "Assign Alex");
+  await main.getByText("Van calendar").waitFor();
+  assert.match(await main.innerText(), /Proposed · not held/);
+  await click("Hold & send");
   await main.getByText("Your updated offer").waitFor();
 });
 
