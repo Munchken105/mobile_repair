@@ -10,7 +10,10 @@ Status: Phase 2 — frontend prototype. Figma 1B.1 approved for UI implementatio
 - Design direction: **modern and colourful**. Keep the iPhone-style icons on indigo with soft blue, violet and teal gradients. Use clean type and a mint action. No rainbow ribbons, confetti or sparkles. See the [design handoff](./FIGMA.md#resume-here).
 - Use placeholders for the business name, branding assets, sample pricing, service boundaries and demo job details. Keep unresolved policies visibly marked as drafts, not customer promises.
 - The homepage is a service picker inspired by the owner's sketch. Mobile phone repair is the only launch service. The other categories are future options, not launch commitments.
-- Check eligibility using a travel radius. Show an estimate before the customer submits a request.
+- **Pricing (1C):** Estimate known, currently priced repairs automatically. The owner reviews each request and can adjust the final quote. Unlisted models or missing prices go to manual review. Preserve revisions and explain changes before customer acceptance.
+- **Travel (2C):** Use driving distance. Travel is free through a configured threshold; charge for the additional distance within the standard service area. Show travel as a separate line before payment, including when it is free.
+- **Outside area (3B):** Beyond the standard driving limit, allow a review request, not automatic booking. The owner can decline or approve an eligible location with a custom travel fee instead of the standard fee. No payment until coverage is confirmed and the customer accepts the quote. Owner approval cannot override territorial restrictions.
+- **Authority (4A):** Only the owner may change prices, set travel charges or approve discounts. Technicians can flag additional work for review, not change the price.
 - Customers request preferred times, not instant bookings. They use an account to review the final quote and track their jobs. **Selected: full payment before dispatch (Option A).** Verify capture of the entire accepted quote before releasing the van. See the [approved payment cases](./TEST-PLAN.md#payment-review). New York review is still required before implementing collection.
 - The dashboard serves an owner and technicians. Plan for assignment and separate permissions.
 - Track repair parts in the van against individual jobs. See [inventory tracking](#inventory-tracking).
@@ -50,7 +53,7 @@ See [payment controls and handoff checklist](./SERVICE.md) and the [test-first p
 
 ## Proposed booking flow
 
-1. Customer checks coverage, picks a phone and repair, and sees an estimate with a breakdown. Clearly distinguish the estimate from the final charge. Offer manual review when pricing is unavailable.
+1. Customer checks coverage, picks a phone and repair, and sees an itemized estimate when pricing and distance are known. Distinguish an estimate from the final charge. Offer manual review for missing prices, uncertain routes or out-of-area requests; never present an unknown fee as free.
 2. Customer signs in or registers, confirms the service address and contact details, selects preferred windows, and submits. Show “Request received — not booked yet.” Preserve entered details through sign-in.
 3. Owner checks parts, repair duration, technician availability, and travel between jobs. If stock is missing, follow [special-order review](#special-order-review) before offering a time. Otherwise offer a specific arrival window with an itemized final quote, or propose another time. Explain any change from the estimate.
 4. Temporarily hold capacity for the offer. Show the expiry time, total, cancellation terms, and actions to accept and pay, request another time, or decline. Release expired holds. Agree on hold duration and late-payment handling before implementing checkout.
@@ -195,10 +198,10 @@ These are proposals for discussion, not approved settings. Numerical examples ar
 | --- | --- | --- |
 | Service origin | Use a fixed dispatch base for eligibility. A customer's coverage shouldn't change when a van moves. Use the previous stop for actual scheduling. | Need a starting point and intended Long Island boundaries. Don't publish a home address. |
 | Radius and route | Pilot a 10-mile (16 km) driving limit and flag trips over 30 minutes each way for review. Bridges and traffic can make a straight-line circle misleading. | Test real addresses at peak hours before choosing the limit. A 45-minute job plus two 30-minute drives uses 105 minutes before setup; check earnings against that whole time. |
-| Instant estimates | Accept all phones. Show automatic estimates only for model and repair combinations with current prices. | Confirm the first price list and suppliers. Keep manual requests possible without inventing a price. |
+| Instant estimates | Selected: automatic estimates for current model and repair prices, followed by owner review. | Confirm the first price list and suppliers. Keep manual requests possible without inventing a price. |
 | Repair menu | Start with screens and batteries on supported devices. Route charging issues to diagnosis before promising a port replacement. | Narrower menu, but fewer uncertain jobs in a van. Confirm skills, safe working conditions and available tools before listing a repair. |
 | Estimate source | Maintain a dated price table by model, repair and part grade. Use landed part cost, labor, overhead and margin. Flag stale or missing entries for review rather than guessing. | Manual updates are simpler to audit than supplier automation but need an owner. Use clearly marked examples in design only. |
-| Travel and fees | Include ordinary travel in the displayed in-area price. Show any exceptional travel, diagnostics and applicable tax separately before acceptance. No surprise call-out fees. | A flat price is easy to compare but can erase profit on long trips. Revisit zones after measuring actual travel. Decide whether to charge for diagnosis. |
+| Travel and fees | Selected: free through a threshold, then a distance fee up to the standard limit. Beyond that, owner review and a custom fee. Show travel, discounts and applicable tax separately. | Set the origin, free distance, standard limit, mileage rate, trip basis and rounding. The suggested 10-mile limit is not an approved setting or a free-travel allowance. Diagnostic fees remain open. |
 | Brand | Use a short expandable name with “Phone repair at your door” prominent on the van and homepage. Lead with the estimate and explain testing before the customer pays. | A descriptive phone-only name needs less explanation but limits expansion. See shortlist below. |
 
 ### Before prototype approval
