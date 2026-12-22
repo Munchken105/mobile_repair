@@ -6,7 +6,7 @@ import { Assignment } from "./Assignment";
 import { Quote } from "./Quote";
 import { RequestDetails } from "./RequestDetails";
 import { RequestQueue } from "./RequestQueue";
-import { Note, Pair, Scene } from "../../components";
+import { Note, Pair, Scene, Title } from "../../components";
 import type { View } from "../../navigation";
 import { canDispatch } from "../../mocks/demo";
 export function Owner(view: View) {
@@ -32,6 +32,8 @@ export function Owner(view: View) {
     job: RequestDetails,
   };
   const Panel = panels[page] ?? RequestQueue;
+  const emptyRequest =
+    j.phase === "draft" && ["job", "quote", "assign", "dispatch"].includes(page);
   return (
     <main className="owner">
       <aside>
@@ -51,7 +53,15 @@ export function Owner(view: View) {
       </aside>
       <div className="ownerbody">
         <section className="panel">
-          <Panel {...view} />
+          {emptyRequest ? (
+            <>
+              <Title>No requests yet</Title>
+              <p>Requests appear here after the customer submits them.</p>
+              <button onClick={nav("owner")}>Back to requests</button>
+            </>
+          ) : (
+            <Panel {...view} />
+          )}
         </section>
         <section className="panel">
           <h2>Van 01</h2>
