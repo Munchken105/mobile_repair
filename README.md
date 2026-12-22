@@ -29,6 +29,8 @@ Open the local URL printed by Vite. Use `npm run build` for type checking and pr
 
 When adding a screen, put it in the relevant role folder and connect it through that role’s entry component. Move repeatable UI into components. A role switch must not create a second copy of the job. Keep availability, dispatch and handoff decisions out of the page markup.
 
+See the [module review tracker](CODE-REVIEW.md) for open findings, regression checks and the order of the next reviews.
+
 ## Try the walkthrough
 
 1. Select Phone repair. Use the Queens address and iPhone 14 screen example for a priced visit. Alternate devices demonstrate manual review. Try removing, replacing or skipping the sample photo.
