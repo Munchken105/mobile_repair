@@ -1,7 +1,7 @@
 import { Action, Item, Note, Title } from "../../components";
 import type { View } from "../../navigation";
 import type { Phase } from "../../mocks/demo";
-import { checks, instructions } from "../../mocks/demo";
+import { attemptNumber, checks, instructions } from "../../mocks/demo";
 export function Handoff(view: View) {
   const { job: j, act, go } = view;
   const p = j.phase;
@@ -13,30 +13,36 @@ export function Handoff(view: View) {
     <button onClick={() => go("account")}>Demo: customer view</button>
   );
   switch (p) {
-    case "testing":
+    case "testing": {
+      const check = checks[j.checks]!;
+      const attempt = attemptNumber(j);
       return (
         <>
-          <Title>{checks[j.checks]}</Title>
-          <p>Check {j.checks + 1} of 3 · Customer present</p>
-          <progress value={j.checks} max="3" />
+          <Title>{check}</Title>
+          <p>
+            {attempt > 1 && `Attempt ${attempt} · `}
+            Check {j.checks + 1} of {checks.length} · Customer present
+          </p>
+          <progress value={j.checks} max={checks.length} />
           <p>{instructions[j.checks]}</p>
-          <Item title="Passed" onClick={() => act({ type: "pass" })}>
+          <Item
+            title="Passed"
+            onClick={() => act({ type: "pass", check, attempt })}
+          >
             Customer demonstrated this check.
           </Item>
-          <Item
-            title="Failed"
-            onClick={move("issue", checks[j.checks] + " failed")}
-          >
+          <Item title="Failed" onClick={move("issue", check + " failed")}>
             Return phone and keep the job open.
           </Item>
           <Item
             title="Unable to test"
-            onClick={move("issue", checks[j.checks] + " unavailable")}
+            onClick={move("issue", check + " unavailable")}
           >
             Escalate without recording a pass.
           </Item>
         </>
       );
+    }
     case "customer":
       return (
         <>

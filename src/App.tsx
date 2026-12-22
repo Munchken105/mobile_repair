@@ -48,7 +48,15 @@ export function App() {
         <main className={"workspace " + (tech ? "technician" : "")}>
           <ProgressRail job={job} page={page} tech={tech} />
           <div className="formzone">
-            <section className="panel" key={page}>
+            <section
+              className="panel"
+              key={page}
+              onClickCapture={(event) => {
+                // A repeated click may land on the next technician action.
+                // Keyboard activation has detail 0 and remains available.
+                if (tech && event.detail > 1) event.stopPropagation();
+              }}
+            >
               {tech ? <Tech {...view} /> : <Customer {...view} />}
             </section>
           </div>

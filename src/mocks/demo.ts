@@ -83,6 +83,7 @@ export const paid = (j: Job) =>
   ].includes(j.phase);
 export const canDispatch = (j: Job) =>
   j.phase === "booked" && j.part === "held";
+export const attemptNumber = (j: Job) => j.priorAttempts.length + 1;
 export function inventory(j: Job) {
   const onHand = j.part === "installed" ? 1 : 2,
     reserved = Number(j.part === "held"),
@@ -119,7 +120,7 @@ const transitions = {
 export type Action =
   | { type: "recordIntake" }
   | { type: "move"; phase: Phase; reason?: string }
-  | { type: "pass" }
+  | { type: "pass"; check: (typeof checks)[number]; attempt: number }
   | {
       type: "draft";
       patch: Partial<
@@ -150,7 +151,12 @@ function update(j: Job, a: Action): Job {
       sample = update(sample, { type: "move", phase });
       if (phase === "repair") sample = update(sample, { type: "recordIntake" });
       if (phase === "testing")
-        for (const _check of checks) sample = update(sample, { type: "pass" });
+        for (const check of checks)
+          sample = update(sample, {
+            type: "pass",
+            check,
+            attempt: attemptNumber(sample),
+          });
       if (phase === a.phase) break;
     }
     return sample;
@@ -161,7 +167,12 @@ function update(j: Job, a: Action): Job {
       ? { ...j, intake: sampleIntake }
       : j;
   if (a.type === "pass") {
-    if (j.phase !== "testing") return j;
+    if (
+      j.phase !== "testing" ||
+      a.check !== checks[j.checks] ||
+      a.attempt !== attemptNumber(j)
+    )
+      return j;
     const count = j.checks + 1;
     return {
       ...j,
